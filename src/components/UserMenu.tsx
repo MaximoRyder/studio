@@ -13,11 +13,13 @@ import {Avatar, AvatarFallback, AvatarImage} from '@/components/ui/avatar';
 import {useUser, useAuth} from '@/firebase';
 import {signOut} from 'firebase/auth';
 import {useTranslations} from 'next-intl';
+import { useRouter } from '@/navigation';
 
 export default function UserMenu() {
   const {user} = useUser();
   const auth = useAuth();
   const t = useTranslations('UserMenu');
+  const router = useRouter();
 
   if (!user) {
     return null;
@@ -25,6 +27,7 @@ export default function UserMenu() {
 
   const handleLogout = async () => {
     await signOut(auth);
+    router.push('/');
   };
 
   const getInitials = (email: string | null) => {
