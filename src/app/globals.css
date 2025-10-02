@@ -94,7 +94,7 @@ html, body {
 
 /* Styles for react-phone-input-2 to match ShadCN */
 .phone-input-container {
-    @apply flex h-10 w-full items-center rounded-md border border-input bg-background text-base ring-offset-background transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 md:text-sm;
+    @apply flex h-10 w-full items-center rounded-md border border-input bg-background text-base ring-offset-background transition-colors;
 }
 
 .phone-input-container .react-tel-input .form-control {
@@ -146,3 +146,4 @@ html, body {
 .react-tel-input .search:focus {
     @apply !shadow-none;
 }
+
