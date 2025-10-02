@@ -1,6 +1,7 @@
+
 "use client";
 
-import { ShoppingCart, Package2 } from 'lucide-react';
+import { ShoppingCart, Package2, Menu } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
@@ -11,6 +12,7 @@ import LanguageSwitcher from './LanguageSwitcher';
 import { useUser } from '@/firebase';
 import UserMenu from './UserMenu';
 import { useI18n } from '@/context/I18nContext';
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 
 const categories = [
   { name: 'electronics', id: 'electronics' },
@@ -24,6 +26,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [isClient, setIsClient] = useState(false);
   const [animateCart, setAnimateCart] = useState('');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { t } = useI18n();
 
   useEffect(() => {
@@ -38,33 +41,75 @@ export default function Navbar() {
     }
   }, [cartCount]);
 
+  const NavLink = ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => (
+    <SheetClose asChild>
+      <Link href={href} className={className} onClick={() => setIsMobileMenuOpen(false)}>
+        {children}
+      </Link>
+    </SheetClose>
+  );
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-card shadow-sm">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4">
+          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+            <SheetTrigger asChild>
+              <Button variant="outline" size="icon" className="md:hidden">
+                <Menu className="h-6 w-6" />
+                <span className="sr-only">Open main menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left">
+              <nav className="grid gap-6 text-lg font-medium mt-6">
+                <NavLink href="/" className="flex items-center gap-2 text-lg font-semibold">
+                  <Package2 className="h-6 w-6 text-primary" />
+                  <span className="sr-only">eStoreFront</span>
+                </NavLink>
+                {categories.map((category) => {
+                    const categoryPath = `/category/${category.id}`;
+                    const isActive = pathname.endsWith(categoryPath);
+                    return (
+                        <NavLink
+                            key={category.id}
+                            href={categoryPath}
+                            className={cn(
+                                "text-muted-foreground transition-colors hover:text-foreground",
+                                isActive && "text-foreground"
+                            )}
+                        >
+                            {t(`Navbar.${category.name}`)}
+                        </NavLink>
+                    );
+                })}
+              </nav>
+            </SheetContent>
+          </Sheet>
           <Link href="/" className="flex items-center gap-2">
             <Package2 className="h-6 w-6 text-primary" />
             <span className="font-bold text-lg">eStoreFront</span>
           </Link>
-          <nav className="hidden md:flex gap-4">
-            {categories.map((category) => {
-              const categoryPath = `/category/${category.id}`;
-              const isActive = pathname.endsWith(categoryPath);
-              return (
-                <Link
-                  key={category.id}
-                  href={categoryPath}
-                  className={cn(
-                    "text-sm font-medium transition-colors hover:text-primary",
-                    isActive ? "text-primary" : "text-muted-foreground"
-                  )}
-                >
-                  {t(`Navbar.${category.name}`)}
-                </Link>
-              );
-            })}
-          </nav>
         </div>
+
+        <nav className="hidden md:flex items-center gap-4">
+          {categories.map((category) => {
+            const categoryPath = `/category/${category.id}`;
+            const isActive = pathname.endsWith(categoryPath);
+            return (
+              <Link
+                key={category.id}
+                href={categoryPath}
+                className={cn(
+                  "text-sm font-medium transition-colors hover:text-primary",
+                  isActive ? "text-primary" : "text-muted-foreground"
+                )}
+              >
+                {t(`Navbar.${category.name}`)}
+              </Link>
+            );
+          })}
+        </nav>
+
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
           <Button variant="ghost" size="icon" asChild>
