@@ -1,11 +1,9 @@
 
-      
 import { getProductsByCategory, getCategories } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import ProductCard from '@/components/ProductCard';
 import { notFound } from 'next/navigation';
-import { useTranslations } from 'next-intl';
-import { getTranslator } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 
 export const revalidate = 3600;
 
@@ -14,10 +12,10 @@ export async function generateStaticParams() {
   return categories.map(category => ({ id: category }));
 }
 
-export default async function CategoryPage({ params }: { params: { id: string } }) {
+export default async function CategoryPage({ params }: { params: { id: string, locale: string } }) {
   const products: Product[] = await getProductsByCategory(params.id);
   const allCategories = await getCategories();
-  const t = await getTranslator(params.locale, 'Category');
+  const t = await getTranslations('Category');
   
   if (!allCategories.includes(params.id)) {
       notFound();
@@ -43,5 +41,3 @@ export default async function CategoryPage({ params }: { params: { id: string } 
     </div>
   );
 }
-
-    

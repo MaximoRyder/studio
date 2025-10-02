@@ -3,14 +3,13 @@
 import { getProducts } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import ProductCard from '@/components/ProductCard';
-import { useTranslations } from 'next-intl';
-import { getTranslator } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 
 export const revalidate = 3600; // Revalidate data at most once per hour
 
 export default async function HomePage({params: {locale}}: {params: {locale: string}}) {
   const products: Product[] = await getProducts();
-  const t = await getTranslator(locale, 'Home');
+  const t = await getTranslations('Home');
 
   return (
     <div>
@@ -23,5 +22,3 @@ export default async function HomePage({params: {locale}}: {params: {locale: str
     </div>
   );
 }
-
-    

@@ -1,12 +1,11 @@
 
-      
 import { getProductById, getProducts } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { formatPrice } from '@/lib/utils';
 import AddToCart from '@/components/AddToCart';
-import { getTranslator } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 
 export const revalidate = 3600;
 
@@ -17,7 +16,7 @@ export async function generateStaticParams() {
 
 export default async function ItemDetailPage({ params }: { params: { id:string, locale: string } }) {
   const product = await getProductById(params.id);
-  const t = await getTranslator(params.locale, 'Product');
+  const t = await getTranslations('Product');
 
   if (!product) {
     notFound();
@@ -57,5 +56,3 @@ export default async function ItemDetailPage({ params }: { params: { id:string, 
     </div>
   );
 }
-
-    
