@@ -2,13 +2,24 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useState } from 'react';
 import type { CartItemType } from '@/lib/types';
 import { useCart } from '@/context/CartContext';
 import { formatPrice } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Minus, Plus, X } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { Minus, Plus, Trash2 } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 interface CartItemProps {
   item: CartItemType;
@@ -16,11 +27,15 @@ interface CartItemProps {
 
 export default function CartItem({ item }: CartItemProps) {
   const { updateQuantity, removeFromCart } = useCart();
-  const { toast } = useToast();
+  const [isAlertOpen, setIsAlertOpen] = useState(false);
 
   const handleQuantityChange = (amount: number) => {
     const newQuantity = item.quantity + amount;
-    updateQuantity(item.id, newQuantity);
+    if (newQuantity <= 0) {
+      setIsAlertOpen(true);
+    } else {
+      updateQuantity(item.id, newQuantity);
+    }
   };
   
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -28,47 +43,74 @@ export default function CartItem({ item }: CartItemProps) {
     if (isNaN(value)) {
         value = 1;
     }
-    updateQuantity(item.id, value);
+    if (value <= 0) {
+      setIsAlertOpen(true);
+    } else {
+      updateQuantity(item.id, value);
+    }
+  }
+
+  const handleRemove = () => {
+    removeFromCart(item.id);
+    setIsAlertOpen(false);
   }
 
   return (
-    <div className="flex items-start sm:items-center p-4 gap-4">
-      <div className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-md overflow-hidden flex-shrink-0">
-        <Image src={item.imageUrl} alt={item.name} fill className="object-cover" />
-      </div>
-      <div className="flex-grow grid sm:grid-cols-3 gap-4 items-center">
-        <div className="sm:col-span-1">
-          <Link href={`/item/${item.id}`} className="font-medium hover:text-primary">{item.name}</Link>
-          <p className="text-sm text-muted-foreground">{formatPrice(item.price)}</p>
+    <>
+      <div className="flex items-start sm:items-center p-4 gap-4">
+        <div className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-md overflow-hidden flex-shrink-0">
+          <Image src={item.imageUrl} alt={item.name} fill className="object-cover" />
         </div>
-        
-        <div className="flex items-center sm:col-span-1 sm:justify-center">
-            <div className="flex items-center border rounded-md">
-                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(-1)}>
-                    <Minus className="h-4 w-4" />
-                </Button>
-                <Input
-                    type="number"
-                    value={item.quantity}
-                    onChange={handleInputChange}
-                    className="h-8 w-12 text-center border-0 focus-visible:ring-0"
-                    min="1"
-                    max={item.stock}
-                />
-                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(1)}>
-                    <Plus className="h-4 w-4" />
-                </Button>
-            </div>
-        </div>
+        <div className="flex-grow grid sm:grid-cols-3 gap-4 items-center">
+          <div className="sm:col-span-1">
+            <Link href={`/item/${item.id}`} className="font-medium hover:text-primary">{item.name}</Link>
+            <p className="text-sm text-muted-foreground">{formatPrice(item.price)}</p>
+          </div>
+          
+          <div className="flex items-center sm:col-span-1 sm:justify-center">
+              <div className="flex items-center border rounded-md">
+                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(-1)}>
+                      <Minus className="h-4 w-4" />
+                  </Button>
+                  <Input
+                      type="number"
+                      value={item.quantity}
+                      onChange={handleInputChange}
+                      className="h-8 w-12 text-center border-0 focus-visible:ring-0"
+                      min="1"
+                      max={item.stock}
+                  />
+                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(1)} disabled={item.quantity >= item.stock}>
+                      <Plus className="h-4 w-4" />
+                  </Button>
+              </div>
+          </div>
 
-        <div className="flex items-center justify-between sm:col-span-1 sm:justify-end">
-          <p className="font-medium sm:mr-4">{formatPrice(item.price * item.quantity)}</p>
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground" onClick={() => removeFromCart(item.id)}>
-            <X className="h-4 w-4" />
-            <span className="sr-only">Remove item</span>
-          </Button>
+          <div className="flex items-center justify-between sm:col-span-1 sm:justify-end">
+            <p className="font-medium sm:mr-4">{formatPrice(item.price * item.quantity)}</p>
+            <AlertDialogTrigger asChild>
+              <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive" onClick={() => setIsAlertOpen(true)}>
+                <Trash2 className="h-4 w-4" />
+                <span className="sr-only">Remove item</span>
+              </Button>
+            </AlertDialogTrigger>
+          </div>
         </div>
       </div>
-    </div>
+      <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>¿Estás seguro?</AlertDialogTitle>
+            <AlertDialogDescription>
+              ¿Deseas eliminar el producto "{item.name}" de tu carrito? Esta acción no se puede deshacer.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction onClick={handleRemove} className="bg-destructive hover:bg-destructive/90">Eliminar</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }

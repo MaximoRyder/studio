@@ -75,13 +75,14 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [toast]);
 
   const removeFromCart = useCallback((productId: string) => {
+    const itemToRemove = cartItems.find(item => item.id === productId);
     setCartItems(prevItems => prevItems.filter(item => item.id !== productId));
      toast({
       title: "Producto eliminado",
-      description: `El producto ha sido eliminado del carrito.`,
+      description: `El producto "${itemToRemove?.name}" ha sido eliminado del carrito.`,
       variant: 'destructive'
     });
-  }, [toast]);
+  }, [cartItems, toast]);
 
   const updateQuantity = useCallback((productId: string, quantity: number) => {
     setCartItems(prevItems => {
@@ -89,7 +90,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (!itemToUpdate) return prevItems;
 
         if (quantity <= 0) {
-            return prevItems.filter(item => item.id !== productId);
+            // This case is now handled by confirmation dialogs in components
+            return prevItems;
         }
         if(quantity > itemToUpdate.stock) {
             toast({
