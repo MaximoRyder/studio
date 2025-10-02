@@ -73,8 +73,8 @@ const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProp
             </SelectValue>
           </SelectTrigger>
           <SelectContent className="max-h-60">
-            {countryCodes.map((country) => (
-              <SelectItem key={`${country.code}-${country.name}`} value={country.dial_code}>
+            {countryCodes.map((country, index) => (
+              <SelectItem key={index} value={country.dial_code}>
                 <div className="flex items-center gap-2">
                     <span>{country.flag}</span>
                     <span>{country.name}</span>
