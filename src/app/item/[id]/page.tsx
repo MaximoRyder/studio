@@ -1,9 +1,12 @@
+
+      
 import { getProductById, getProducts } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { formatPrice } from '@/lib/utils';
 import AddToCart from '@/components/AddToCart';
+import { getTranslator } from 'next-intl/server';
 
 export const revalidate = 3600;
 
@@ -12,8 +15,9 @@ export async function generateStaticParams() {
   return products.map(product => ({ id: product.id }));
 }
 
-export default async function ItemDetailPage({ params }: { params: { id:string } }) {
+export default async function ItemDetailPage({ params }: { params: { id:string, locale: string } }) {
   const product = await getProductById(params.id);
+  const t = await getTranslator(params.locale, 'Product');
 
   if (!product) {
     notFound();
@@ -40,7 +44,7 @@ export default async function ItemDetailPage({ params }: { params: { id:string }
               <div className="mt-6">
                 <p className="text-4xl font-bold text-primary">{formatPrice(product.price)}</p>
                 <p className={`text-sm mt-1 font-medium ${product.stock > 0 ? 'text-green-600' : 'text-destructive'}`}>
-                  {product.stock > 0 ? `${product.stock} disponibles` : 'Sin stock'}
+                  {product.stock > 0 ? t('available', { stock: product.stock }) : t('outOfStock')}
                 </p>
               </div>
             </div>
@@ -53,3 +57,5 @@ export default async function ItemDetailPage({ params }: { params: { id:string }
     </div>
   );
 }
+
+    

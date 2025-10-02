@@ -1,0 +1,72 @@
+{
+  "Navbar": {
+    "electronics": "Eletrônicos",
+    "accessories": "Acessórios",
+    "books": "Livros",
+    "shoppingCart": "Carrinho de compras"
+  },
+  "ProductCard": {
+    "add": "Adicionar",
+    "outOfStock": "Esgotado",
+    "areYouSure": "Você tem certeza?",
+    "removeItemConfirmation": "Deseja remover o produto \"{productName}\" do seu carrinho? Esta ação não pode ser desfeita.",
+    "cancel": "Cancelar",
+    "remove": "Remover"
+  },
+  "Product": {
+    "addToCart": "Adicionar ao carrinho",
+    "outOfStock": "Esgotado",
+    "available": "{stock} disponíveis",
+    "inStock": "Em estoque"
+  },
+  "Category": {
+    "title": "Categoria: {categoryName}",
+    "noProducts": "Nenhum produto",
+    "noProductsDescription": "Atualmente não há produtos nesta categoria."
+  },
+  "Cart": {
+    "title": "Seu Carrinho ({count})",
+    "emptyTitle": "Seu carrinho está vazio",
+    "emptyDescription": "Parece que você ainda não adicionou nada ao seu carrinho.",
+    "startShopping": "Comece a comprar",
+    "orderSummary": "Resumo do Pedido",
+    "subtotal": "Subtotal",
+    "shipping": "Envio",
+    "free": "Grátis",
+    "total": "Total",
+    "checkout": "Finalizar Compra",
+    "clearCart": "Esvaziar Carrinho",
+    "removeItem": "Remover item",
+    "areYouSure": "Você tem certeza?",
+    "removeItemConfirmation": "Deseja remover o produto \"{productName}\" do seu carrinho? Esta ação não pode ser desfeita.",
+    "clearCartConfirmationTitle": "Você tem certeza?",
+    "clearCartConfirmationDescription": "Esta ação removerá todos os produtos do seu carrinho e não pode ser desfeita.",
+    "cancel": "Cancelar",
+    "remove": "Remover",
+    "confirmClear": "Esvaziar Carrinho"
+  },
+  "Home": {
+    "allProducts": "Todos os Produtos"
+  },
+  "Toast": {
+    "stockError": {
+      "title": "Estoque insuficiente",
+      "description": "Você não pode adicionar mais de {stock} unidades deste produto.",
+      "available": "Apenas {stock} unidades disponíveis."
+    },
+    "productAdded": {
+      "title": "Produto adicionado",
+      "description": "{productName} foi adicionado ao carrinho."
+    },
+    "productRemoved": {
+      "title": "Produto removido",
+      "description": "O produto \"{productName}\" foi removido do carrinho."
+    }
+  },
+  "LanguageSwitcher": {
+    "label": "Idioma",
+    "en": "Inglês",
+    "es": "Espanhol",
+    "pt": "Português"
+  }
+}

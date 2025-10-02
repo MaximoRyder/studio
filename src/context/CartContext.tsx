@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
 import type { Product, CartItemType } from '@/lib/types';
 import { useToast } from "@/hooks/use-toast";
+import { useTranslations } from 'next-intl';
 
 interface CartContextType {
   cartItems: CartItemType[];
@@ -19,6 +20,7 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [cartItems, setCartItems] = useState<CartItemType[]>([]);
   const { toast } = useToast();
+  const t = useTranslations('Toast');
 
   useEffect(() => {
     try {
@@ -47,8 +49,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const newQuantity = existingItem.quantity + quantity;
         if (newQuantity > product.stock) {
           toast({
-            title: "Stock insuficiente",
-            description: `No puedes agregar más de ${product.stock} unidades de este producto.`,
+            title: t('stockError.title'),
+            description: t('stockError.description', { stock: product.stock }),
             variant: "destructive",
           });
           return prevItems;
@@ -59,8 +61,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       } else {
         if (quantity > product.stock) {
            toast({
-            title: "Stock insuficiente",
-            description: `No puedes agregar más de ${product.stock} unidades de este producto.`,
+            title: t('stockError.title'),
+            description: t('stockError.description', { stock: product.stock }),
             variant: "destructive",
           });
           return prevItems;
@@ -69,20 +71,20 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     });
     toast({
-      title: "Producto añadido",
-      description: `${product.name} ha sido añadido al carrito.`,
+      title: t('productAdded.title'),
+      description: t('productAdded.description', { productName: product.name }),
     });
-  }, [toast]);
+  }, [toast, t]);
 
   const removeFromCart = useCallback((productId: string) => {
     const itemToRemove = cartItems.find(item => item.id === productId);
     setCartItems(prevItems => prevItems.filter(item => item.id !== productId));
      toast({
-      title: "Producto eliminado",
-      description: `El producto "${itemToRemove?.name}" ha sido eliminado del carrito.`,
+      title: t('productRemoved.title'),
+      description: t('productRemoved.description', { productName: itemToRemove?.name }),
       variant: 'destructive'
     });
-  }, [cartItems, toast]);
+  }, [cartItems, toast, t]);
 
   const updateQuantity = useCallback((productId: string, quantity: number) => {
     setCartItems(prevItems => {
@@ -95,8 +97,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         if(quantity > itemToUpdate.stock) {
             toast({
-                title: "Stock insuficiente",
-                description: `Solo hay ${itemToUpdate.stock} unidades disponibles.`,
+                title: t('stockError.title'),
+                description: t('stockError.available', { stock: itemToUpdate.stock }),
                 variant: "destructive"
             });
             return prevItems.map(item => item.id === productId ? {...item, quantity: itemToUpdate.stock} : item);
@@ -105,7 +107,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
             item.id === productId ? { ...item, quantity } : item
         );
     });
-  }, [toast]);
+  }, [toast, t]);
 
   const clearCart = useCallback(() => {
     setCartItems([]);

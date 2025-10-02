@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useCart } from '@/context/CartContext';
 import { Minus, Plus, ShoppingCart } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 interface AddToCartProps {
   product: Product;
@@ -14,6 +15,7 @@ interface AddToCartProps {
 export default function AddToCart({ product }: AddToCartProps) {
   const [quantity, setQuantity] = useState(1);
   const { addToCart } = useCart();
+  const t = useTranslations('Product');
 
   const handleQuantityChange = (amount: number) => {
     setQuantity(prev => {
@@ -59,7 +61,7 @@ export default function AddToCart({ product }: AddToCartProps) {
       </div>
       <Button size="lg" className="flex-grow bg-accent hover:bg-accent/90 text-accent-foreground" onClick={handleAddToCart} disabled={product.stock === 0}>
         <ShoppingCart className="mr-2 h-5 w-5" />
-        {product.stock > 0 ? 'Agregar al carrito' : 'Sin stock'}
+        {product.stock > 0 ? t('addToCart') : t('outOfStock')}
       </Button>
     </div>
   );

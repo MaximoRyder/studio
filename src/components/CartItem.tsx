@@ -1,8 +1,6 @@
-
 "use client";
 
 import Image from 'next/image';
-import Link from 'next/link';
 import { useState } from 'react';
 import type { CartItemType } from '@/lib/types';
 import { useCart } from '@/context/CartContext';
@@ -21,6 +19,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Link } from '@/navigation';
+import { useTranslations } from 'next-intl';
 
 interface CartItemProps {
   item: CartItemType;
@@ -29,6 +29,7 @@ interface CartItemProps {
 export default function CartItem({ item }: CartItemProps) {
   const { updateQuantity, removeFromCart } = useCart();
   const [isAlertOpen, setIsAlertOpen] = useState(false);
+  const t = useTranslations('Cart');
 
   const handleQuantityChange = (amount: number) => {
     const newQuantity = item.quantity + amount;
@@ -90,9 +91,9 @@ export default function CartItem({ item }: CartItemProps) {
           <div className="flex items-center justify-between sm:col-span-1 sm:justify-end">
             <p className="font-medium sm:mr-4">{formatPrice(item.price * item.quantity)}</p>
             <AlertDialogTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive" onClick={() => setIsAlertOpen(true)}>
+              <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive">
                 <Trash2 className="h-4 w-4" />
-                <span className="sr-only">Remove item</span>
+                <span className="sr-only">{t('removeItem')}</span>
               </Button>
             </AlertDialogTrigger>
           </div>
@@ -100,14 +101,14 @@ export default function CartItem({ item }: CartItemProps) {
       </div>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>¿Estás seguro?</AlertDialogTitle>
+          <AlertDialogTitle>{t('areYouSure')}</AlertDialogTitle>
           <AlertDialogDescription>
-            ¿Deseas eliminar el producto "{item.name}" de tu carrito? Esta acción no se puede deshacer.
+            {t('removeItemConfirmation', { productName: item.name })}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction onClick={handleRemove} className="bg-destructive hover:bg-destructive/90">Eliminar</AlertDialogAction>
+          <AlertDialogCancel>{t('cancel')}</AlertDialogCancel>
+          <AlertDialogAction onClick={handleRemove} className="bg-destructive hover:bg-destructive/90">{t('remove')}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

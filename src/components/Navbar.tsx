@@ -1,17 +1,19 @@
 "use client";
 
-import Link from 'next/link';
 import { ShoppingCart, Package2 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/navigation';
+import LanguageSwitcher from './LanguageSwitcher';
 
 const categories = [
-  { name: 'Electrónica', slug: 'electronica' },
-  { name: 'Accesorios', slug: 'accesorios' },
-  { name: 'Libros', slug: 'libros' },
+  { name: 'electronics', slug: 'electronica' },
+  { name: 'accessories', slug: 'accesorios' },
+  { name: 'books', slug: 'libros' },
 ];
 
 export default function Navbar() {
@@ -19,6 +21,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [isClient, setIsClient] = useState(false);
   const [animateCart, setAnimateCart] = useState('');
+  const t = useTranslations('Navbar');
 
   useEffect(() => {
     setIsClient(true);
@@ -52,13 +55,14 @@ export default function Navbar() {
                     isActive ? "text-primary" : "text-muted-foreground"
                   )}
                 >
-                  {category.name}
+                  {t(category.name)}
                 </Link>
               );
             })}
           </nav>
         </div>
-        <div className="flex items-center">
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher />
           <Button variant="ghost" size="icon" asChild>
             <Link href="/cart">
               <div className="relative">
@@ -69,7 +73,7 @@ export default function Navbar() {
                   </span>
                 )}
               </div>
-              <span className="sr-only">Shopping Cart</span>
+              <span className="sr-only">{t('shoppingCart')}</span>
             </Link>
           </Button>
         </div>

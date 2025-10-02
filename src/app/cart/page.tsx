@@ -1,8 +1,9 @@
+
+      
 "use client";
 
 import { useState } from "react";
 import { useCart } from "@/context/CartContext";
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import CartItem from "@/components/CartItem";
 import { formatPrice } from "@/lib/utils";
@@ -20,10 +21,13 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Link } from "@/navigation";
+import { useTranslations } from "next-intl";
 
 export default function CartPage() {
   const { cartItems, cartTotal, clearCart } = useCart();
   const [isClearAlertOpen, setIsClearAlertOpen] = useState(false);
+  const t = useTranslations('Cart');
 
   const handleClearCart = () => {
     clearCart();
@@ -34,10 +38,10 @@ export default function CartPage() {
     return (
       <div className="text-center py-20">
         <ShoppingCart className="mx-auto h-16 w-16 text-muted-foreground" />
-        <h2 className="mt-6 text-2xl font-bold">Tu carrito está vacío</h2>
-        <p className="mt-2 text-muted-foreground">Parece que aún no has añadido nada a tu carrito.</p>
+        <h2 className="mt-6 text-2xl font-bold">{t('emptyTitle')}</h2>
+        <p className="mt-2 text-muted-foreground">{t('emptyDescription')}</p>
         <Button asChild className="mt-6">
-          <Link href="/">Empezar a comprar</Link>
+          <Link href="/">{t('startShopping')}</Link>
         </Button>
       </div>
     );
@@ -47,7 +51,7 @@ export default function CartPage() {
     <AlertDialog open={isClearAlertOpen} onOpenChange={setIsClearAlertOpen}>
       <div className="grid lg:grid-cols-3 gap-8 items-start">
         <div className="lg:col-span-2">
-          <h1 className="text-3xl font-bold tracking-tight mb-6">Tu Carrito ({cartItems.length})</h1>
+          <h1 className="text-3xl font-bold tracking-tight mb-6">{t('title', { count: cartItems.length })}</h1>
           <Card>
             <CardContent className="p-0 divide-y">
                 {cartItems.map((item) => (
@@ -59,27 +63,27 @@ export default function CartPage() {
         <div className="lg:sticky lg:top-24">
           <Card>
             <CardHeader>
-              <CardTitle>Resumen del Pedido</CardTitle>
+              <CardTitle>{t('orderSummary')}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex justify-between text-muted-foreground">
-                <span>Subtotal</span>
+                <span>{t('subtotal')}</span>
                 <span>{formatPrice(cartTotal)}</span>
               </div>
               <div className="flex justify-between mt-2 text-muted-foreground">
-                <span>Envío</span>
-                <span className="text-primary">Gratis</span>
+                <span>{t('shipping')}</span>
+                <span className="text-primary">{t('free')}</span>
               </div>
               <Separator className="my-4" />
               <div className="flex justify-between font-bold text-lg">
-                <span>Total</span>
+                <span>{t('total')}</span>
                 <span>{formatPrice(cartTotal)}</span>
               </div>
             </CardContent>
             <CardFooter className="flex-col gap-2 items-stretch">
-              <Button size="lg" className="w-full">Finalizar Compra</Button>
+              <Button size="lg" className="w-full">{t('checkout')}</Button>
               <AlertDialogTrigger asChild>
-                <Button size="lg" variant="outline" className="w-full">Vaciar Carrito</Button>
+                <Button size="lg" variant="outline" className="w-full">{t('clearCart')}</Button>
               </AlertDialogTrigger>
             </CardFooter>
           </Card>
@@ -87,16 +91,18 @@ export default function CartPage() {
       </div>
        <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>¿Estás seguro?</AlertDialogTitle>
+          <AlertDialogTitle>{t('clearCartConfirmationTitle')}</AlertDialogTitle>
           <AlertDialogDescription>
-            Esta acción eliminará todos los productos de tu carrito y no se puede deshacer.
+            {t('clearCartConfirmationDescription')}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction onClick={handleClearCart} className="bg-destructive hover:bg-destructive/90">Vaciar Carrito</AlertDialogAction>
+          <AlertDialogCancel>{t('cancel')}</AlertDialogCancel>
+          <AlertDialogAction onClick={handleClearCart} className="bg-destructive hover:bg-destructive/90">{t('confirmClear')}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
   );
 }
+
+    
