@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useUser, useFirestore } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import { useDoc } from '@/firebase/firestore/use-doc';
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -20,6 +20,7 @@ import { Loader2, User, ShoppingBag } from 'lucide-react';
 import { useMemoFirebase } from '@/firebase/use-memo-firebase';
 import PhoneInput from 'react-phone-number-input';
 import { isValidPhoneNumber } from 'react-phone-number-input';
+import flags from 'react-phone-number-input/flags'
 
 const profileFormSchema = z.object({
   firstName: z.string().min(2, { message: 'First name must be at least 2 characters.' }),
@@ -190,12 +191,19 @@ export default function AccountPage() {
                         <FormItem>
                           <FormLabel>{t('Account.profile.phoneLabel')}</FormLabel>
                            <FormControl>
-                            <PhoneInput
-                              international
-                              defaultCountry="US"
-                              placeholder={t('Account.profile.phonePlaceholder')}
-                              {...field}
-                            />
+                              <Controller
+                                name="phone"
+                                control={form.control}
+                                render={({ field }) => (
+                                  <PhoneInput
+                                    {...field}
+                                    flags={flags}
+                                    international
+                                    defaultCountry="US"
+                                    placeholder={t('Account.profile.phonePlaceholder')}
+                                  />
+                                )}
+                              />
                           </FormControl>
                           <FormMessage />
                         </FormItem>

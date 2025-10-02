@@ -19,13 +19,18 @@
 
   .PhoneInputCountry {
       @apply flex items-center justify-center;
-      border-right: 1px solid hsl(var(--border));
       margin-right: 0.75rem;
       padding-right: 0.75rem;
   }
 
   .PhoneInputCountryIcon {
       box-shadow: 0px 0px 4px 0px rgba(0,0,0,0.2);
+      border-radius: 0.125rem;
+  }
+  
+  .PhoneInputCountryIcon--border {
+      /* Shadcn's border is applied to the parent, so remove the default one */
+      box-shadow: none;
   }
 
   .PhoneInputCountrySelect {
@@ -33,10 +38,16 @@
   }
 
   .PhoneInputCountrySelectList {
-      @apply absolute z-10 mt-2 max-h-60 w-auto overflow-auto rounded-md border bg-popover text-popover-foreground shadow-md;
+      @apply absolute z-10 mt-2 max-h-60 w-[250px] overflow-auto rounded-md border bg-popover text-popover-foreground shadow-md;
   }
   .PhoneInputCountryOption {
-      @apply cursor-pointer select-none relative flex w-full items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50;
+      @apply cursor-pointer select-none relative flex w-full items-center gap-2 rounded-sm py-1.5 pl-2 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50;
+  }
+
+  /* Style for the country code in the dropdown */
+  .PhoneInputCountryOption .PhoneInputCountrySelect-getCountryCode,
+  .PhoneInputCountryOption-getCountryCode { /* Additional class for robustness */
+    @apply text-muted-foreground;
   }
 }
 
