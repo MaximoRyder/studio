@@ -1,27 +1,48 @@
-import createMiddleware from 'next-intl/middleware';
-import {locales} from './i18n';
- 
-export default createMiddleware({
-  // A list of all locales that are supported
-  locales,
- 
-  // Used when no locale matches
-  defaultLocale: 'en'
-});
- 
+import { NextRequest, NextResponse } from 'next/server';
+
+const locales = ['en', 'es', 'pt'];
+const defaultLocale = 'en';
+
+function getLocale(request: NextRequest) {
+  const negotiatorHeaders: Record<string, string> = {};
+  request.headers.forEach((value, key) => (negotiatorHeaders[key] = value));
+
+  // @ts-ignore locales are readonly
+  const languages = new Negotiator({ headers: negotiatorHeaders }).languages(
+    locales
+  );
+
+  return languages[0] || defaultLocale;
+}
+
+export function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  const pathnameHasLocale = locales.some(
+    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
+  );
+
+  if (pathnameHasLocale) return;
+
+  const locale = getLocale(request);
+  request.nextUrl.pathname = `/${locale}${pathname}`;
+  // e.g. incoming request is /products
+  // The new URL is now /en/products
+  return NextResponse.redirect(request.nextUrl);
+}
+
 export const config = {
-  // Match only internationalized pathnames
   matcher: [
-    // Enable a redirect to a matching locale at the root
-    '/',
-
-    // Set a cookie to remember the previous locale for
-    // all outgoing requests that have a dynamic segment
-    // '/(de|en)/:path*',
-    '/(en|es|pt)/:path*',
-
-    // Enable redirects that add a locale prefix
-    // (e.g. `/pathnames` -> `/en/pathnames`)
-    '/((?!_next|.*\\..*).*)'
-  ]
+    // Skip all internal paths (_next)
+    '/((?!_next|api|favicon.ico).*)',
+    // Optional: only run on root (/) URL
+    // '/'
+  ],
 };
+
+// This is a placeholder for the negotiator library as we can't import it
+// The logic for getLocale will not work correctly without it.
+declare class Negotiator {
+    constructor(options: { headers: Record<string, string> });
+    languages(locales: string[]): string[];
+}

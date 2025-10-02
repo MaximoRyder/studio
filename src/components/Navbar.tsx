@@ -6,11 +6,11 @@ import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { useTranslations } from 'next-intl';
-import { Link } from '@/navigation';
+import Link from 'next/link';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useUser } from '@/firebase';
 import UserMenu from './UserMenu';
+import { useI18n } from '@/context/I18nContext';
 
 const categories = [
   { name: 'electronics', id: 'electronics' },
@@ -24,7 +24,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [isClient, setIsClient] = useState(false);
   const [animateCart, setAnimateCart] = useState('');
-  const t = useTranslations('Navbar');
+  const { t } = useI18n();
 
   useEffect(() => {
     setIsClient(true);
@@ -49,7 +49,7 @@ export default function Navbar() {
           <nav className="hidden md:flex gap-4">
             {categories.map((category) => {
               const categoryPath = `/category/${category.id}`;
-              const isActive = pathname === categoryPath;
+              const isActive = pathname.endsWith(categoryPath);
               return (
                 <Link
                   key={category.id}
@@ -59,7 +59,7 @@ export default function Navbar() {
                     isActive ? "text-primary" : "text-muted-foreground"
                   )}
                 >
-                  {t(category.name)}
+                  {t(`Navbar.${category.name}`)}
                 </Link>
               );
             })}
@@ -77,11 +77,11 @@ export default function Navbar() {
                   </span>
                 )}
               </div>
-              <span className="sr-only">{t('shoppingCart')}</span>
+              <span className="sr-only">{t('Navbar.shoppingCart')}</span>
             </Link>
           </Button>
           {isClient && !isUserLoading && (
-            user ? <UserMenu /> : <Button asChild><Link href="/login">{t('login')}</Link></Button>
+            user ? <UserMenu /> : <Button asChild><Link href="/login">{t('Navbar.login')}</Link></Button>
           )}
         </div>
       </div>

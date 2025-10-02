@@ -20,13 +20,13 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Link } from "@/navigation";
-import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { useI18n } from "@/context/I18nContext";
 
 export default function CartPage() {
   const { cartItems, cartTotal, clearCart } = useCart();
   const [isClearAlertOpen, setIsClearAlertOpen] = useState(false);
-  const t = useTranslations('Cart');
+  const { t } = useI18n();
 
   const handleClearCart = () => {
     clearCart();
@@ -37,10 +37,10 @@ export default function CartPage() {
     return (
       <div className="text-center py-20">
         <ShoppingCart className="mx-auto h-16 w-16 text-muted-foreground" />
-        <h2 className="mt-6 text-2xl font-bold">{t('emptyTitle')}</h2>
-        <p className="mt-2 text-muted-foreground">{t('emptyDescription')}</p>
+        <h2 className="mt-6 text-2xl font-bold">{t('Cart.emptyTitle')}</h2>
+        <p className="mt-2 text-muted-foreground">{t('Cart.emptyDescription')}</p>
         <Button asChild className="mt-6">
-          <Link href="/">{t('startShopping')}</Link>
+          <Link href="/">{t('Cart.startShopping')}</Link>
         </Button>
       </div>
     );
@@ -50,7 +50,7 @@ export default function CartPage() {
     <AlertDialog open={isClearAlertOpen} onOpenChange={setIsClearAlertOpen}>
       <div className="grid lg:grid-cols-3 gap-8 items-start">
         <div className="lg:col-span-2">
-          <h1 className="text-3xl font-bold tracking-tight mb-6">{t('title', { count: cartItems.length })}</h1>
+          <h1 className="text-3xl font-bold tracking-tight mb-6">{t('Cart.title', { count: cartItems.length })}</h1>
           <Card>
             <CardContent className="p-0 divide-y">
                 {cartItems.map((item) => (
@@ -62,27 +62,27 @@ export default function CartPage() {
         <div className="lg:sticky lg:top-24">
           <Card>
             <CardHeader>
-              <CardTitle>{t('orderSummary')}</CardTitle>
+              <CardTitle>{t('Cart.orderSummary')}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex justify-between text-muted-foreground">
-                <span>{t('subtotal')}</span>
+                <span>{t('Cart.subtotal')}</span>
                 <span>{formatPrice(cartTotal)}</span>
               </div>
               <div className="flex justify-between mt-2 text-muted-foreground">
-                <span>{t('shipping')}</span>
-                <span className="text-primary">{t('free')}</span>
+                <span>{t('Cart.shipping')}</span>
+                <span className="text-primary">{t('Cart.free')}</span>
               </div>
               <Separator className="my-4" />
               <div className="flex justify-between font-bold text-lg">
-                <span>{t('total')}</span>
+                <span>{t('Cart.total')}</span>
                 <span>{formatPrice(cartTotal)}</span>
               </div>
             </CardContent>
             <CardFooter className="flex-col gap-2 items-stretch">
-              <Button size="lg" className="w-full">{t('checkout')}</Button>
+              <Button size="lg" className="w-full">{t('Cart.checkout')}</Button>
               <AlertDialogTrigger asChild>
-                <Button size="lg" variant="outline" className="w-full">{t('clearCart')}</Button>
+                <Button size="lg" variant="outline" className="w-full">{t('Cart.clearCart')}</Button>
               </AlertDialogTrigger>
             </CardFooter>
           </Card>
@@ -90,14 +90,14 @@ export default function CartPage() {
       </div>
        <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{t('clearCartConfirmationTitle')}</AlertDialogTitle>
+          <AlertDialogTitle>{t('Cart.clearCartConfirmationTitle')}</AlertDialogTitle>
           <AlertDialogDescription>
-            {t('clearCartConfirmationDescription')}
+            {t('Cart.clearCartConfirmationDescription')}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>{t('cancel')}</AlertDialogCancel>
-          <AlertDialogAction onClick={handleClearCart} className="bg-destructive hover:bg-destructive/90">{t('confirmClear')}</AlertDialogAction>
+          <AlertDialogCancel>{t('Cart.cancel')}</AlertDialogCancel>
+          <AlertDialogAction onClick={handleClearCart} className="bg-destructive hover:bg-destructive/90">{t('Cart.confirmClear')}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

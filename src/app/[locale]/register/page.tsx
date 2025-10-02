@@ -1,15 +1,15 @@
 'use client';
 
 import {useState} from 'react';
-import {useRouter} from '@/navigation';
+import {useRouter} from 'next/navigation';
 import {initiateEmailSignUp, useAuth} from '@/firebase';
 import {Button} from '@/components/ui/button';
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
 import {Input} from '@/components/ui/input';
 import {Label} from '@/components/ui/label';
 import {useToast} from '@/hooks/use-toast';
-import {useTranslations} from 'next-intl';
-import {Link} from '@/navigation';
+import {useI18n} from '@/context/I18nContext';
+import Link from 'next/link';
 
 export default function RegisterPage() {
   const [email, setEmail] = useState('');
@@ -18,7 +18,7 @@ export default function RegisterPage() {
   const auth = useAuth();
   const router = useRouter();
   const {toast} = useToast();
-  const t = useTranslations('Register');
+  const { t } = useI18n();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -27,14 +27,14 @@ export default function RegisterPage() {
       // We don't await this, the state change will be handled by the auth listener
       initiateEmailSignUp(auth, email, password);
       toast({
-        title: t('toast.successTitle'),
-        description: t('toast.successDescription'),
+        title: t('Register.toast.successTitle'),
+        description: t('Register.toast.successDescription'),
       });
       router.push('/');
     } catch (error: any) {
       console.error(error);
       toast({
-        title: t('toast.errorTitle'),
+        title: t('Register.toast.errorTitle'),
         description: error.message,
         variant: 'destructive',
       });
@@ -46,13 +46,13 @@ export default function RegisterPage() {
     <div className="flex justify-center items-center py-12">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>{t('title')}</CardTitle>
-          <CardDescription>{t('description')}</CardDescription>
+          <CardTitle>{t('Register.title')}</CardTitle>
+          <CardDescription>{t('Register.description')}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">{t('emailLabel')}</Label>
+              <Label htmlFor="email">{t('Register.emailLabel')}</Label>
               <Input
                 id="email"
                 type="email"
@@ -63,7 +63,7 @@ export default function RegisterPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">{t('passwordLabel')}</Label>
+              <Label htmlFor="password">{t('Register.passwordLabel')}</Label>
               <Input
                 id="password"
                 type="password"
@@ -74,13 +74,13 @@ export default function RegisterPage() {
               />
             </div>
             <Button type="submit" className="w-full" disabled={isSubmitting}>
-              {isSubmitting ? t('submitting') : t('submitButton')}
+              {isSubmitting ? t('Register.submitting') : t('Register.submitButton')}
             </Button>
           </form>
           <div className="mt-4 text-center text-sm">
-            {t('hasAccount')}{' '}
+            {t('Register.hasAccount')}{' '}
             <Link href="/login" className="underline">
-              {t('signIn')}
+              {t('Register.signIn')}
             </Link>
           </div>
         </CardContent>

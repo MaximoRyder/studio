@@ -1,9 +1,17 @@
 import type { Product } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { getTranslations } from 'next-intl/server';
+import { getMessagesForLocale, type Locale, type Messages } from '@/lib/messages';
 
-const getProductData = async () => {
-  const t = await getTranslations('Products');
+const getProductTranslations = (messages: Messages) => {
+  return (id: string) => ({
+    name: (messages.Products as any)[id]?.name || id,
+    description: (messages.Products as any)[id]?.description || 'No description available.',
+  });
+}
+
+const getProductData = async (locale: Locale) => {
+  const messages = getMessagesForLocale(locale);
+  const t = getProductTranslations(messages);
   
   const productsData: Omit<Product, 'imageUrl' | 'imageHint' | 'description' | 'name'>[] = [
     { id: 'laptop-pro-x', category: 'electronics', price: 1200, stock: 15 },
@@ -16,10 +24,11 @@ const getProductData = async () => {
 
   return productsData.map(p => {
     const imageData = PlaceHolderImages.find(img => img.id === p.id);
+    const translations = t(p.id);
     return {
         ...p,
-        name: t(`${p.id}.name`),
-        description: t(`${p.id}.description`),
+        name: translations.name,
+        description: translations.description,
         imageUrl: imageData?.imageUrl || 'https://picsum.photos/seed/default/600/400',
         imageHint: imageData?.imageHint || 'product image',
     }
@@ -27,27 +36,28 @@ const getProductData = async () => {
 }
 
 // Simulate Firestore API
-export const getProducts = async (): Promise<Product[]> => {
-  const products = await getProductData();
+export const getProducts = async (locale: Locale): Promise<Product[]> => {
+  const products = await getProductData(locale);
   return new Promise(resolve => setTimeout(() => resolve(products), 200));
 };
 
-export const getProductById = async (id: string): Promise<Product | undefined> => {
-  const products = await getProductData();
+export const getProductById = async (id: string, locale: Locale): Promise<Product | undefined> => {
+  const products = await getProductData(locale);
   return new Promise(resolve =>
     setTimeout(() => resolve(products.find(p => p.id === id)), 200)
   );
 };
 
-export const getProductsByCategory = async (category: string): Promise<Product[]> => {
-  const products = await getProductData();
+export const getProductsByCategory = async (category: string, locale: Locale): Promise<Product[]> => {
+  const products = await getProductData(locale);
   return new Promise(resolve =>
     setTimeout(() => resolve(products.filter(p => p.category === category)), 200)
   );
 };
 
 export const getCategories = async (): Promise<string[]> => {
-    const products = await getProductData();
+    // Categories are not translated, so locale doesn't matter
+    const products = await getProductData('en');
     const categories = [...new Set(products.map(p => p.category))];
     return new Promise(resolve => setTimeout(() => resolve(categories), 100));
 }

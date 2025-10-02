@@ -1,9 +1,9 @@
 
 import Navbar from '@/components/Navbar';
-import { getMessages, getTranslations } from 'next-intl/server';
-import { NextIntlClientProvider } from 'next-intl';
 import { CartProvider } from '@/context/CartContext';
 import { Toaster } from '@/components/ui/toaster';
+import { I18nProvider } from '@/context/I18nContext';
+import { Locale, getMessagesForLocale } from '@/lib/messages';
 
 export default async function LocaleLayout({
   children,
@@ -12,11 +12,28 @@ export default async function LocaleLayout({
   children: React.ReactNode;
   params: { locale: string };
 }>) {
-  const t = await getTranslations('Footer');
-  const messages = await getMessages();
-
+  const messages = getMessagesForLocale(locale as Locale);
+  const t = (key: string, values?: Record<string, string | number>) => {
+    const keyParts = key.split('.');
+    let result: any = messages;
+    for (const part of keyParts) {
+      if (result && typeof result === 'object' && part in result) {
+        result = result[part];
+      } else {
+        return key;
+      }
+    }
+    if (typeof result === 'string' && values) {
+      return Object.entries(values).reduce(
+        (acc, [k, v]) => acc.replace(`{${k}}`, String(v)),
+        result
+      );
+    }
+    return result;
+  };
+  
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
+    <I18nProvider locale={locale as Locale} messages={messages}>
       <CartProvider>
         <div className="flex flex-col min-h-screen">
           <Navbar />
@@ -25,12 +42,12 @@ export default async function LocaleLayout({
           </main>
           <footer className="bg-card border-t mt-12 py-6">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-muted-foreground text-sm">
-              <p>{t('copyright', { year: new Date().getFullYear() })}</p>
+              <p>{t('Footer.copyright', { year: new Date().getFullYear() })}</p>
             </div>
           </footer>
         </div>
         <Toaster />
       </CartProvider>
-    </NextIntlClientProvider>
+    </I18nProvider>
   );
 }

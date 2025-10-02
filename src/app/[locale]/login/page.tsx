@@ -1,15 +1,15 @@
 'use client';
 
 import {useState} from 'react';
-import {useRouter} from '@/navigation';
+import {useRouter} from 'next/navigation';
 import {initiateEmailSignIn, useAuth} from '@/firebase';
 import {Button} from '@/components/ui/button';
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
 import {Input} from '@/components/ui/input';
 import {Label} from '@/components/ui/label';
 import {useToast} from '@/hooks/use-toast';
-import {useTranslations} from 'next-intl';
-import {Link} from '@/navigation';
+import {useI18n} from '@/context/I18nContext';
+import Link from 'next/link';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -18,7 +18,7 @@ export default function LoginPage() {
   const auth = useAuth();
   const router = useRouter();
   const {toast} = useToast();
-  const t = useTranslations('Login');
+  const { t } = useI18n();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -27,14 +27,14 @@ export default function LoginPage() {
       // We don't await this, the state change will be handled by the auth listener
       initiateEmailSignIn(auth, email, password);
       toast({
-        title: t('toast.successTitle'),
-        description: t('toast.successDescription'),
+        title: t('Login.toast.successTitle'),
+        description: t('Login.toast.successDescription'),
       });
       router.push('/');
     } catch (error: any) {
       console.error(error);
       toast({
-        title: t('toast.errorTitle'),
+        title: t('Login.toast.errorTitle'),
         description: error.message,
         variant: 'destructive',
       });
@@ -46,13 +46,13 @@ export default function LoginPage() {
     <div className="flex justify-center items-center py-12">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>{t('title')}</CardTitle>
-          <CardDescription>{t('description')}</CardDescription>
+          <CardTitle>{t('Login.title')}</CardTitle>
+          <CardDescription>{t('Login.description')}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">{t('emailLabel')}</Label>
+              <Label htmlFor="email">{t('Login.emailLabel')}</Label>
               <Input
                 id="email"
                 type="email"
@@ -64,9 +64,9 @@ export default function LoginPage() {
             </div>
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label htmlFor="password">{t('passwordLabel')}</Label>
+                <Label htmlFor="password">{t('Login.passwordLabel')}</Label>
                 <Link href="/forgot-password" className="text-sm underline">
-                  {t('forgotPassword')}
+                  {t('Login.forgotPassword')}
                 </Link>
               </div>
               <Input
@@ -78,13 +78,13 @@ export default function LoginPage() {
               />
             </div>
             <Button type="submit" className="w-full" disabled={isSubmitting}>
-              {isSubmitting ? t('submitting') : t('submitButton')}
+              {isSubmitting ? t('Login.submitting') : t('Login.submitButton')}
             </Button>
           </form>
           <div className="mt-4 text-center text-sm">
-            {t('noAccount')}{' '}
+            {t('Login.noAccount')}{' '}
             <Link href="/register" className="underline">
-              {t('signUp')}
+              {t('Login.signUp')}
             </Link>
           </div>
         </CardContent>

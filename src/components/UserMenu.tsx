@@ -12,13 +12,13 @@ import {Button} from '@/components/ui/button';
 import {Avatar, AvatarFallback, AvatarImage} from '@/components/ui/avatar';
 import {useUser, useAuth} from '@/firebase';
 import {signOut} from 'firebase/auth';
-import {useTranslations} from 'next-intl';
-import { useRouter } from '@/navigation';
+import {useRouter} from 'next/navigation';
+import { useI18n } from '@/context/I18nContext';
 
 export default function UserMenu() {
   const {user} = useUser();
   const auth = useAuth();
-  const t = useTranslations('UserMenu');
+  const { t } = useI18n();
   const router = useRouter();
 
   if (!user) {
@@ -48,12 +48,12 @@ export default function UserMenu() {
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">{t('signedInAs')}</p>
+            <p className="text-sm font-medium leading-none">{t('UserMenu.signedInAs')}</p>
             <p className="text-xs leading-none text-muted-foreground">{user.email}</p>
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={handleLogout}>{t('logout')}</DropdownMenuItem>
+        <DropdownMenuItem onClick={handleLogout}>{t('UserMenu.logout')}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

@@ -19,8 +19,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Link } from '@/navigation';
-import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useI18n } from '@/context/I18nContext';
 
 interface ProductCardProps {
   product: Product;
@@ -28,7 +28,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   const { cartItems, addToCart, updateQuantity, removeFromCart } = useCart();
-  const t = useTranslations('ProductCard');
+  const { t } = useI18n();
   const itemInCart = cartItems.find(item => item.id === product.id);
   const [isAlertOpen, setIsAlertOpen] = useState(false);
 
@@ -91,21 +91,21 @@ export default function ProductCard({ product }: ProductCardProps) {
           ) : (
               <Button size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground" onClick={() => addToCart(product, 1)} disabled={product.stock === 0}>
                   <ShoppingCart className="mr-2 h-4 w-4" />
-                  {product.stock > 0 ? t('add') : t('outOfStock')}
+                  {product.stock > 0 ? t('ProductCard.add') : t('ProductCard.outOfStock')}
               </Button>
           )}
         </CardFooter>
       </Card>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{t('areYouSure')}</AlertDialogTitle>
+          <AlertDialogTitle>{t('ProductCard.areYouSure')}</AlertDialogTitle>
           <AlertDialogDescription>
-            {t('removeItemConfirmation', { productName: product.name })}
+            {t('ProductCard.removeItemConfirmation', { productName: product.name })}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>{t('cancel')}</AlertDialogCancel>
-          <AlertDialogAction onClick={handleRemove} className="bg-destructive hover:bg-destructive/90">{t('remove')}</AlertDialogAction>
+          <AlertDialogCancel>{t('ProductCard.cancel')}</AlertDialogCancel>
+          <AlertDialogAction onClick={handleRemove} className="bg-destructive hover:bg-destructive/90">{t('ProductCard.remove')}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

@@ -1,22 +1,28 @@
-
 import { getProductById, getProducts } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { formatPrice } from '@/lib/utils';
 import AddToCart from '@/components/AddToCart';
-import { getTranslations } from 'next-intl/server';
+import { getMessagesForLocale, type Locale } from '@/lib/messages';
 
 export const revalidate = 3600;
 
 export async function generateStaticParams() {
-  const products = await getProducts();
-  return products.map(product => ({ id: product.id }));
+    const products = await getProducts('en'); // Use a default locale to get IDs
+    const locales = ['en', 'es', 'pt'];
+    const params: { locale: string, id: string }[] = [];
+    locales.forEach(locale => {
+        products.forEach(product => {
+            params.push({ locale, id: product.id });
+        });
+    });
+    return params;
 }
 
 export default async function ItemDetailPage({ params }: { params: { id:string, locale: string } }) {
-  const product = await getProductById(params.id);
-  const t = await getTranslations('Product');
+  const product = await getProductById(params.id, params.locale as Locale);
+  const messages = getMessagesForLocale(params.locale as Locale);
 
   if (!product) {
     notFound();
@@ -43,7 +49,7 @@ export default async function ItemDetailPage({ params }: { params: { id:string, 
               <div className="mt-6">
                 <p className="text-4xl font-bold text-primary">{formatPrice(product.price)}</p>
                 <p className={`text-sm mt-1 font-medium ${product.stock > 0 ? 'text-green-600' : 'text-destructive'}`}>
-                  {product.stock > 0 ? t('available', { stock: product.stock }) : t('outOfStock')}
+                  {product.stock > 0 ? messages.Product.available.replace('{stock}', product.stock.toString()) : messages.Product.outOfStock}
                 </p>
               </div>
             </div>

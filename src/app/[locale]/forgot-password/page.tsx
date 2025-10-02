@@ -8,8 +8,8 @@ import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/compo
 import {Input} from '@/components/ui/input';
 import {Label} from '@/components/ui/label';
 import {useToast} from '@/hooks/use-toast';
-import {useTranslations} from 'next-intl';
-import {Link} from '@/navigation';
+import {useI18n} from '@/context/I18nContext';
+import Link from 'next/link';
 import {Mail} from 'lucide-react';
 
 export default function ForgotPasswordPage() {
@@ -18,7 +18,7 @@ export default function ForgotPasswordPage() {
   const [emailSent, setEmailSent] = useState(false);
   const auth = useAuth();
   const {toast} = useToast();
-  const t = useTranslations('ForgotPassword');
+  const { t } = useI18n();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -29,7 +29,7 @@ export default function ForgotPasswordPage() {
     } catch (error: any) {
       console.error(error);
       toast({
-        title: t('toast.errorTitle'),
+        title: t('ForgotPassword.toast.errorTitle'),
         description: error.message,
         variant: 'destructive',
       });
@@ -44,12 +44,12 @@ export default function ForgotPasswordPage() {
         <Card className="w-full max-w-md text-center">
           <CardHeader>
             <Mail className="mx-auto h-16 w-16 text-primary" />
-            <CardTitle className="mt-4">{t('emailSent.title')}</CardTitle>
+            <CardTitle className="mt-4">{t('ForgotPassword.emailSent.title')}</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-muted-foreground">{t('emailSent.description', {email})}</p>
+            <p className="text-muted-foreground">{t('ForgotPassword.emailSent.description', {email})}</p>
             <Button asChild className="mt-6">
-              <Link href="/login">{t('emailSent.backToLogin')}</Link>
+              <Link href="/login">{t('ForgotPassword.emailSent.backToLogin')}</Link>
             </Button>
           </CardContent>
         </Card>
@@ -61,13 +61,13 @@ export default function ForgotPasswordPage() {
     <div className="flex justify-center items-center py-12">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>{t('title')}</CardTitle>
-          <CardDescription>{t('description')}</CardDescription>
+          <CardTitle>{t('ForgotPassword.title')}</CardTitle>
+          <CardDescription>{t('ForgotPassword.description')}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">{t('emailLabel')}</Label>
+              <Label htmlFor="email">{t('ForgotPassword.emailLabel')}</Label>
               <Input
                 id="email"
                 type="email"
@@ -78,12 +78,12 @@ export default function ForgotPasswordPage() {
               />
             </div>
             <Button type="submit" className="w-full" disabled={isSubmitting}>
-              {isSubmitting ? t('submitting') : t('submitButton')}
+              {isSubmitting ? t('ForgotPassword.submitting') : t('ForgotPassword.submitButton')}
             </Button>
           </form>
           <div className="mt-4 text-center text-sm">
             <Link href="/login" className="underline">
-              {t('backToLogin')}
+              {t('ForgotPassword.backToLogin')}
             </Link>
           </div>
         </CardContent>
