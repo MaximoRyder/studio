@@ -31,10 +31,10 @@
       "postalCodeLabel": "Postal Code",
       "phoneLabel": "Phone Number",
       "phonePlaceholder": "e.g. +1 123 456 7890",
-      "phoneDescription": "Please include country code.",
       "birthDateLabel": "Date of Birth",
       "birthDateDescription": "Please use YYYY-MM-DD format.",
       "submitButton": "Save Changes",
+      "submitButtonSubmitting": "Saving...",
       "toast": {
         "successTitle": "Profile Updated",
         "successDescription": "Your information has been saved successfully."

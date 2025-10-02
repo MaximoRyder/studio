@@ -27,10 +27,10 @@
       "postalCodeLabel": "Código Postal",
       "phoneLabel": "Número de Telefone",
       "phonePlaceholder": "ex: +55 11 98765 4321",
-      "phoneDescription": "Por favor, inclua o código do país.",
       "birthDateLabel": "Data de Nascimento",
       "birthDateDescription": "Por favor, use o formato AAAA-MM-DD.",
       "submitButton": "Salvar Alterações",
+      "submitButtonSubmitting": "Salvando...",
       "toast": {
         "successTitle": "Perfil Atualizado",
         "successDescription": "Suas informações foram salvas com sucesso."

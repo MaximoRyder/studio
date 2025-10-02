@@ -194,7 +194,6 @@ export default function AccountPage() {
                            <FormControl>
                               <PhoneNumberInput {...field} />
                           </FormControl>
-                          <FormDescription>{t('Account.profile.phoneDescription')}</FormDescription>
                           <FormMessage />
                         </FormItem>
                       )}
@@ -216,7 +215,7 @@ export default function AccountPage() {
                   />
                   <Button type="submit" disabled={form.formState.isSubmitting}>
                     {form.formState.isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                    {t('Account.profile.submitButton')}
+                    {form.formState.isSubmitting ? t('Account.profile.submitButtonSubmitting') : t('Account.profile.submitButton')}
                   </Button>
                 </form>
               </Form>
