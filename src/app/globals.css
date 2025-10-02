@@ -98,7 +98,11 @@ html, body {
 }
 
 .phone-input-container .react-tel-input .form-control {
-    @apply !w-full !h-auto !bg-transparent !border-none !text-base !text-foreground placeholder:!text-muted-foreground !pl-2;
+    @apply !w-full !h-auto !bg-transparent !border-none !text-base !text-foreground placeholder:!text-muted-foreground !pl-12;
+}
+
+.phone-input-container .react-tel-input .form-control:focus {
+    box-shadow: none !important;
 }
 
 .phone-input-container:focus-within {
@@ -125,7 +129,7 @@ html, body {
 
 /* General library styles */
 .react-tel-input .country-list {
-    @apply !bg-popover !text-popover-foreground !shadow-md;
+    @apply !bg-popover !text-popover-foreground !shadow-md !top-10;
 }
 
 .react-tel-input .country-list .country:hover {
@@ -142,4 +146,3 @@ html, body {
 .react-tel-input .search:focus {
     @apply !shadow-none;
 }
-
