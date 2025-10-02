@@ -6,7 +6,7 @@ export default createMiddleware({
   locales,
  
   // Used when no locale matches
-  defaultLocale: 'es',
+  defaultLocale: 'en',
   localePrefix: 'as-needed',
   localeDetection: true,
 });
