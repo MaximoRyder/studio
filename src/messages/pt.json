@@ -26,7 +26,7 @@
       "addressPlaceholder": "Rua Principal, 123, Cidade Qualquer",
       "postalCodeLabel": "Código Postal",
       "phoneLabel": "Número de Telefone",
-      "phonePlaceholder": "ex: +55 11 98765 4321",
+      "phonePlaceholder": "Digite o número de telefone",
       "birthDateLabel": "Data de Nascimento",
       "birthDateDescription": "Por favor, use o formato AAAA-MM-DD.",
       "submitButton": "Salvar Alterações",

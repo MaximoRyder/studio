@@ -6,6 +6,7 @@ import PhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/style.css';
 import { cn } from '@/lib/utils';
 import { useFormField } from './ui/form';
+import { useI18n } from '@/context/I18nContext';
 
 interface PhoneNumberInputProps {
   value?: string;
@@ -16,6 +17,7 @@ interface PhoneNumberInputProps {
 const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProps>(
   ({ value, onChange, disabled }, ref) => {
     const { error } = useFormField();
+    const { t } = useI18n();
 
     return (
       <div className={cn(error && '[&_.form-control]:!border-destructive')}>
@@ -26,7 +28,7 @@ const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProp
           enableAreaCodes={false}
           disableCountryCode={false}
           enableTerritories={false}
-          placeholder="Enter phone number"
+          placeholder={t('Account.profile.phonePlaceholder')}
           inputProps={{
             ref: ref,
             name: 'phone',
