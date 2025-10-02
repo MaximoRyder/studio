@@ -97,16 +97,16 @@ html, body {
     @apply flex h-10 w-full items-center rounded-md border border-input bg-background text-base ring-offset-background transition-colors;
 }
 
+.phone-input-container:focus-within {
+    border-color: hsl(var(--ring));
+}
+
 .phone-input-container .react-tel-input .form-control {
     @apply !w-full !h-auto !bg-transparent !border-none !text-base !text-foreground placeholder:!text-muted-foreground !pl-12;
 }
 
 .react-tel-input .form-control:focus {
     box-shadow: none !important;
-}
-
-.phone-input-container:focus-within {
-    border-color: hsl(var(--ring));
 }
 
 .phone-input-container .react-tel-input .flag-dropdown {
@@ -146,4 +146,3 @@ html, body {
 .react-tel-input .search:focus {
     @apply !shadow-none;
 }
-
