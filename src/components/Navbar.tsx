@@ -53,10 +53,7 @@ export default function Navbar() {
               return (
                 <Link
                   key={category.id}
-                  href={{
-                    pathname: '/category/[id]',
-                    params: { id: category.id }
-                  }}
+                  href={categoryPath}
                   className={cn(
                     "text-sm font-medium transition-colors hover:text-primary",
                     isActive ? "text-primary" : "text-muted-foreground"
