@@ -81,15 +81,51 @@
           "description": "Email address of the user.",
           "format": "email"
         },
-        "name": {
+        "firstName": {
           "type": "string",
-          "description": "Name of the user."
+          "description": "First name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Last name of the user."
+        },
+        "role": {
+          "type": "string",
+          "description": "The role of the user within the application.",
+          "enum": [
+            "admin",
+            "seller",
+            "customer"
+          ]
+        },
+        "birthDate": {
+          "type": "string",
+          "description": "User's date of birth.",
+          "format": "date"
+        },
+        "address": {
+          "type": "string",
+          "description": "User's residential address."
+        },
+        "postalCode": {
+          "type": "string",
+          "description": "User's postal code."
+        },
+        "phone": {
+          "type": "string",
+          "description": "User's phone number."
         }
       },
       "required": [
         "id",
         "email",
-        "name"
+        "firstName",
+        "lastName",
+        "role",
+        "birthDate",
+        "address",
+        "postalCode",
+        "phone"
       ]
     }
   },
