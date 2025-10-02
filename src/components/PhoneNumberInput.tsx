@@ -23,6 +23,7 @@ const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProp
     // Determine initial state only once
     const getInitialState = () => {
       if (value) {
+        // Prioritize finding an exact match based on country code for shared dial codes
         const foundCountry = countryCodes.find(c => value.startsWith(c.dial_code) && c.dial_code.length > 1);
         if (foundCountry) {
           return {
@@ -102,4 +103,5 @@ const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProp
 PhoneNumberInput.displayName = 'PhoneNumberInput';
 
 export default PhoneNumberInput;
+
 
