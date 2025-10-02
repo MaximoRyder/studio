@@ -1,3 +1,4 @@
+
 {
   "Navbar": { "electronics": "Electronics", "accessories": "Accessories", "books": "Books", "shoppingCart": "Shopping Cart", "login": "Login" },
   "ProductCard": { "add": "Add", "outOfStock": "Out of Stock", "areYouSure": "Are you sure?", "removeItemConfirmation": "Do you want to remove the product \"{productName}\" from your cart? This action cannot be undone.", "cancel": "Cancel", "remove": "Remove" },
@@ -32,7 +33,7 @@
       "phoneLabel": "Phone Number",
       "phonePlaceholder": "Enter phone number",
       "birthDateLabel": "Date of Birth",
-      "birthDateDescription": "Please use YYYY-MM-DD format.",
+      "birthDatePlaceholder": "Pick a date",
       "submitButton": "Save Changes",
       "submitButtonSubmitting": "Saving...",
       "toast": {
@@ -66,6 +67,7 @@
         "regex": "Please enter a valid phone number."
       },
       "birthDate": {
+        "required": "A date of birth is required.",
         "regex": "Please enter a valid date in YYYY-MM-DD format."
       }
     }

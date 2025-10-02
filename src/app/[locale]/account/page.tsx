@@ -20,6 +20,8 @@ import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Loader2, User, ShoppingBag } from 'lucide-react';
 import { useMemoFirebase } from '@/firebase/use-memo-firebase';
 import PhoneNumberInput from '@/components/PhoneNumberInput';
+import { DatePicker } from '@/components/DatePicker';
+import { format } from 'date-fns';
 
 // Helper for i18n in Zod messages
 const getValidationMessages = (t: (key: string, values?: Record<string, string | number>) => string) => ({
@@ -43,7 +45,7 @@ const getValidationMessages = (t: (key: string, values?: Record<string, string |
     regex: t('Account.validation.phone.regex'),
   },
   birthDate: {
-    regex: t('Account.validation.birthDate.regex'),
+    required: t('Account.validation.birthDate.required'),
   },
 });
 
@@ -56,7 +58,7 @@ const createProfileFormSchema = (t: (key: string, values?: Record<string, string
             .regex(/^[a-zA-Zà-üÀ-Ü' -]+$/, { message: messages.name.regex }),
         lastName: z.string()
             .min(2, { message: messages.name.min })
-            .max(50, { message: messages.name.max })
+            \ .max(50, { message: messages.name.max })
             .regex(/^[a-zA-Zà-üÀ-Ü' -]+$/, { message: messages.name.regex }),
         address: z.string()
             .min(5, { message: messages.address.min })
@@ -69,8 +71,9 @@ const createProfileFormSchema = (t: (key: string, values?: Record<string, string
             .min(8, { message: messages.phone.min })
             .max(20, { message: messages.phone.max })
             .regex(/^\+?[0-9]+$/, { message: messages.phone.regex }),
-        birthDate: z.string()
-            .regex(/^\d{4}-\d{2}-\d{2}$/, { message: messages.birthDate.regex }),
+        birthDate: z.date({
+            required_error: messages.birthDate.required,
+        }),
     });
 };
 
@@ -100,7 +103,6 @@ export default function AccountPage() {
       address: '',
       postalCode: '',
       phone: '',
-      birthDate: '',
     },
     mode: 'onChange',
   });
@@ -119,7 +121,7 @@ export default function AccountPage() {
         address: userData.address || '',
         postalCode: userData.postalCode || '',
         phone: userData.phone || '',
-        birthDate: userData.birthDate || '',
+        birthDate: userData.birthDate ? new Date(userData.birthDate) : undefined,
       });
     }
   }, [userData, form]);
@@ -130,6 +132,7 @@ export default function AccountPage() {
     const updatedData = {
         ...userData,
         ...data,
+        birthDate: data.birthDate ? format(data.birthDate, 'yyyy-MM-dd') : '',
     };
 
     setDocumentNonBlocking(userDocRef, updatedData, { merge: true });
@@ -248,17 +251,14 @@ export default function AccountPage() {
                     control={form.control}
                     name="birthDate"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem className="flex flex-col">
                         <FormLabel>{t('Account.profile.birthDateLabel')}</FormLabel>
-                        <FormControl>
-                          <Input placeholder="YYYY-MM-DD" {...field} />
-                        </FormControl>
-                         <FormDescription>{t('Account.profile.birthDateDescription')}</FormDescription>
+                        <DatePicker field={field} />
                         <FormMessage />
                       </FormItem>
                     )}
                   />
-                  <Button type="submit" disabled={!form.formState.isValid || form.formState.isSubmitting}>
+                  <Button type="submit" disabled={form.formState.isSubmitting}>
                     {form.formState.isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                     {form.formState.isSubmitting ? t('Account.profile.submitButtonSubmitting') : t('Account.profile.submitButton')}
                   </Button>

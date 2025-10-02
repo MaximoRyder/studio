@@ -1,3 +1,4 @@
+
 {
   "Navbar": { "electronics": "Electrónica", "accessories": "Accesorios", "books": "Libros", "shoppingCart": "Carrito de compras", "login": "Iniciar Sesión" },
   "ProductCard": { "add": "Añadir", "outOfStock": "Sin stock", "areYouSure": "¿Estás seguro?", "removeItemConfirmation": "¿Deseas eliminar el producto \"{productName}\" de tu carrito? Esta acción no se puede deshacer.", "cancel": "Cancelar", "remove": "Eliminar" },
@@ -29,7 +30,7 @@
       "phoneLabel": "Número de Teléfono",
       "phonePlaceholder": "Ingresa el número de teléfono",
       "birthDateLabel": "Fecha de Nacimiento",
-      "birthDateDescription": "Por favor, usa el formato AAAA-MM-DD.",
+      "birthDatePlaceholder": "Selecciona una fecha",
       "submitButton": "Guardar Cambios",
       "submitButtonSubmitting": "Guardando...",
       "toast": {
@@ -63,6 +64,7 @@
         "regex": "Por favor, ingresa un número de teléfono válido."
       },
       "birthDate": {
+        "required": "Se requiere una fecha de nacimiento.",
         "regex": "Por favor, ingresa una fecha válida en formato AAAA-MM-DD."
       }
     }
