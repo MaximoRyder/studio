@@ -48,7 +48,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   }
 
   return (
-    <>
+    <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
       <Card className="flex flex-col h-full overflow-hidden transition-shadow duration-300 hover:shadow-xl group">
         <Link href={`/item/${product.id}`} className="block">
           <CardHeader className="p-0">
@@ -81,7 +81,7 @@ export default function ProductCard({ product }: ProductCardProps) {
                       <Plus className="h-4 w-4" />
                   </Button>
                    <AlertDialogTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive" onClick={() => setIsAlertOpen(true)}>
+                    <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive">
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </AlertDialogTrigger>
@@ -94,22 +94,18 @@ export default function ProductCard({ product }: ProductCardProps) {
           )}
         </CardFooter>
       </Card>
-      {itemInCart && (
-        <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>¿Estás seguro?</AlertDialogTitle>
-              <AlertDialogDescription>
-                ¿Deseas eliminar el producto "{product.name}" de tu carrito? Esta acción no se puede deshacer.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancelar</AlertDialogCancel>
-              <AlertDialogAction onClick={handleRemove} className="bg-destructive hover:bg-destructive/90">Eliminar</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-      )}
-    </>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>¿Estás seguro?</AlertDialogTitle>
+          <AlertDialogDescription>
+            ¿Deseas eliminar el producto "{product.name}" de tu carrito? Esta acción no se puede deshacer.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+          <AlertDialogAction onClick={handleRemove} className="bg-destructive hover:bg-destructive/90">Eliminar</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }
