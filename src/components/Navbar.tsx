@@ -12,7 +12,7 @@ import LanguageSwitcher from './LanguageSwitcher';
 import { useUser } from '@/firebase';
 import UserMenu from './UserMenu';
 import { useI18n } from '@/context/I18nContext';
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { Separator } from './ui/separator';
 
 const categories = [
@@ -68,6 +68,9 @@ export default function Navbar() {
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="flex flex-col">
+               <SheetHeader>
+                <SheetTitle className="sr-only">Menu</SheetTitle>
+              </SheetHeader>
               <nav className="grid gap-6 text-lg font-medium mt-6">
                 <NavLink href="/" className="flex items-center gap-2 text-lg font-semibold">
                   <Package2 className="h-6 w-6 text-primary" />
