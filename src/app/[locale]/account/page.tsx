@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect } from 'react';
@@ -20,10 +21,6 @@ import { Loader2, User, ShoppingBag } from 'lucide-react';
 import { useMemoFirebase } from '@/firebase/use-memo-firebase';
 import PhoneNumberInput from '@/components/PhoneNumberInput';
 
-const phoneSchema = z.object({
-  countryCode: z.string().min(1),
-  phoneNumber: z.string().min(5, { message: 'Phone number is too short.' }),
-});
 
 const profileFormSchema = z.object({
   firstName: z.string().min(2, { message: 'First name must be at least 2 characters.' }),
@@ -195,7 +192,7 @@ export default function AccountPage() {
                         <FormItem>
                           <FormLabel>{t('Account.profile.phoneLabel')}</FormLabel>
                            <FormControl>
-                              <PhoneNumberInput {...field} />
+                              <PhoneNumberInput {...field} placeholder={t('Account.profile.phonePlaceholder')} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -241,3 +238,4 @@ export default function AccountPage() {
     </div>
   );
 }
+

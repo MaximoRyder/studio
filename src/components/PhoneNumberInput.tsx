@@ -20,31 +20,23 @@ interface PhoneNumberInputProps extends React.InputHTMLAttributes<HTMLInputEleme
 
 const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProps>(
   ({ className, value, onChange, ...props }, ref) => {
-    const [selectedCountryCode, setSelectedCountryCode] = React.useState('US');
-    const [phoneNumber, setPhoneNumber] = React.useState('');
-
-    const selectedCountry = React.useMemo(() => {
-        return countryCodes.find(c => c.code === selectedCountryCode);
-    }, [selectedCountryCode]);
-
-
-    React.useEffect(() => {
-        if (value) {
-            const foundCountry = countryCodes.find(c => value.startsWith(c.dial_code) && c.dial_code.length > 1);
-            if (foundCountry) {
-                setSelectedCountryCode(foundCountry.code);
-                setPhoneNumber(value.substring(foundCountry.dial_code.length));
-            } else {
-                 const defaultCountry = countryCodes.find(c => c.code === "US") || { dial_code: '+1', code: 'US' };
-                 setSelectedCountryCode(defaultCountry.code);
-                 setPhoneNumber(value.replace(defaultCountry.dial_code, ''));
-            }
-        } else {
-            const defaultCountry = countryCodes.find(c => c.code === "US") || { code: 'US' };
-            setSelectedCountryCode(defaultCountry.code);
-            setPhoneNumber('');
+    // Determine initial state only once
+    const getInitialState = () => {
+      if (value) {
+        const foundCountry = countryCodes.find(c => value.startsWith(c.dial_code) && c.dial_code.length > 1);
+        if (foundCountry) {
+          return {
+            code: foundCountry.code,
+            number: value.substring(foundCountry.dial_code.length),
+          };
         }
-    }, [value]);
+      }
+      // Default to US
+      return { code: 'US', number: value ? value.replace('+1', '') : '' };
+    };
+
+    const [selectedCountryCode, setSelectedCountryCode] = React.useState(getInitialState().code);
+    const [phoneNumber, setPhoneNumber] = React.useState(getInitialState().number);
 
     const handleCountryChange = (newCountryCode: string) => {
       setSelectedCountryCode(newCountryCode);
@@ -55,12 +47,17 @@ const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProp
     };
 
     const handlePhoneNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      const newPhoneNumber = e.target.value;
+      const newPhoneNumber = e.target.value.replace(/\D/g, ''); // Allow only digits
       setPhoneNumber(newPhoneNumber);
-      if (onChange && selectedCountry) {
-        onChange(`${selectedCountry.dial_code}${newPhoneNumber}`);
+      const country = countryCodes.find(c => c.code === selectedCountryCode);
+      if (onChange && country) {
+        onChange(`${country.dial_code}${newPhoneNumber}`);
       }
     };
+    
+    const selectedCountry = React.useMemo(() => {
+        return countryCodes.find(c => c.code === selectedCountryCode);
+    }, [selectedCountryCode]);
 
     return (
       <div className={cn('flex items-center', className)}>
@@ -69,7 +66,7 @@ const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProp
             <SelectValue asChild>
                 <div className="flex items-center gap-2">
                     <span>{selectedCountry?.flag}</span>
-                    <span>{selectedCountry?.code}</span>
+                    <span className="hidden sm:inline">{selectedCountry?.code}</span>
                 </div>
             </SelectValue>
           </SelectTrigger>
@@ -85,14 +82,19 @@ const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProp
             ))}
           </SelectContent>
         </Select>
-        <Input
-          type="tel"
-          value={phoneNumber}
-          onChange={handlePhoneNumberChange}
-          className="rounded-l-none"
-          ref={ref}
-          {...props}
-        />
+        <div className="relative flex-grow">
+             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                {selectedCountry?.dial_code}
+            </span>
+            <Input
+              type="tel"
+              value={phoneNumber}
+              onChange={handlePhoneNumberChange}
+              className="rounded-l-none pl-10 sm:pl-12"
+              ref={ref}
+              {...props}
+            />
+        </div>
       </div>
     );
   }
@@ -100,3 +102,4 @@ const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProp
 PhoneNumberInput.displayName = 'PhoneNumberInput';
 
 export default PhoneNumberInput;
+
