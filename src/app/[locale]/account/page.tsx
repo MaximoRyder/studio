@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useUser, useFirestore } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { doc, Timestamp } from 'firebase/firestore';
 import { useDoc } from '@/firebase/firestore/use-doc';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -115,13 +115,22 @@ export default function AccountPage() {
 
   useEffect(() => {
     if (userData) {
+      let birthDateValue: Date | null = null;
+      if (userData.birthDate) {
+         if (userData.birthDate instanceof Timestamp) {
+          birthDateValue = userData.birthDate.toDate();
+        } else if (typeof userData.birthDate === 'string') {
+          birthDateValue = new Date(userData.birthDate);
+        }
+      }
+
       form.reset({
         firstName: userData.firstName || '',
         lastName: userData.lastName || '',
         address: userData.address || '',
         postalCode: userData.postalCode || '',
         phone: userData.phone || '',
-        birthDate: userData.birthDate ? new Date(userData.birthDate) : null,
+        birthDate: birthDateValue,
       });
     }
   }, [userData, form]);
