@@ -44,6 +44,32 @@
       "title": "My Orders",
       "description": "View your order history and track their status.",
       "noOrders": "You haven't placed any orders yet."
+    },
+    "validation": {
+      "name": {
+        "min": "Name must be at least 2 characters.",
+        "max": "Name must be no more than 50 characters.",
+        "regex": "Name can only contain letters, spaces, hyphens, and apostrophes."
+      },
+      "address": {
+        "min": "Address must be at least 5 characters.",
+        "max": "Address must be no more than 100 characters."
+      },
+      "postalCode": {
+        "min": "Postal code must be at least 3 characters.",
+        "max": "Postal code must be no more than 10 characters.",
+        "regex": "Postal code can only contain letters, numbers, spaces, and hyphens."
+      },
+      "phone": {
+        "min": "Please enter a valid phone number (at least 8 digits).",
+        "max": "Phone number is too long.",
+        "regex": "Please enter a valid phone number."
+      },
+      "birthDate": {
+        "regex": "Please enter a valid date in YYYY-MM-DD format."
+      }
     }
   }
 }
+
+    

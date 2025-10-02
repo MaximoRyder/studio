@@ -41,6 +41,32 @@
       "title": "Mis Pedidos",
       "description": "Consulta tu historial de pedidos y su estado.",
       "noOrders": "Todavía no has realizado ningún pedido."
+    },
+    "validation": {
+      "name": {
+        "min": "El nombre debe tener al menos 2 caracteres.",
+        "max": "El nombre no puede tener más de 50 caracteres.",
+        "regex": "El nombre solo puede contener letras, espacios, guiones y apóstrofes."
+      },
+      "address": {
+        "min": "La dirección debe tener al menos 5 caracteres.",
+        "max": "La dirección no puede tener más de 100 caracteres."
+      },
+      "postalCode": {
+        "min": "El código postal debe tener al menos 3 caracteres.",
+        "max": "El código postal no puede tener más de 10 caracteres.",
+        "regex": "El código postal solo puede contener letras, números, espacios y guiones."
+      },
+      "phone": {
+        "min": "Por favor, ingresa un número de teléfono válido (al menos 8 dígitos).",
+        "max": "El número de teléfono es demasiado largo.",
+        "regex": "Por favor, ingresa un número de teléfono válido."
+      },
+      "birthDate": {
+        "regex": "Por favor, ingresa una fecha válida en formato AAAA-MM-DD."
+      }
     }
   }
 }
+
+    

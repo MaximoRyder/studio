@@ -21,18 +21,60 @@ import { Loader2, User, ShoppingBag } from 'lucide-react';
 import { useMemoFirebase } from '@/firebase/use-memo-firebase';
 import PhoneNumberInput from '@/components/PhoneNumberInput';
 
-
-const profileFormSchema = z.object({
-  firstName: z.string().min(2, { message: 'First name must be at least 2 characters.' }),
-  lastName: z.string().min(2, { message: 'Last name must be at least 2 characters.' }),
-  address: z.string().min(5, { message: 'Address is too short.' }),
-  postalCode: z.string().min(4, { message: 'Postal code is too short.' }),
-  phone: z.string().min(10, { message: 'Please enter a valid phone number.' }),
-  birthDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, { message: 'Please use YYYY-MM-DD format.' }),
+// Helper for i18n in Zod messages
+const getValidationMessages = (t: (key: string, values?: Record<string, string | number>) => string) => ({
+  name: {
+    min: t('Account.validation.name.min'),
+    max: t('Account.validation.name.max'),
+    regex: t('Account.validation.name.regex'),
+  },
+  address: {
+    min: t('Account.validation.address.min'),
+    max: t('Account.validation.address.max'),
+  },
+  postalCode: {
+    min: t('Account.validation.postalCode.min'),
+    max: t('Account.validation.postalCode.max'),
+    regex: t('Account.validation.postalCode.regex'),
+  },
+  phone: {
+    min: t('Account.validation.phone.min'),
+    max: t('Account.validation.phone.max'),
+    regex: t('Account.validation.phone.regex'),
+  },
+  birthDate: {
+    regex: t('Account.validation.birthDate.regex'),
+  },
 });
 
+const createProfileFormSchema = (t: (key: string, values?: Record<string, string | number>) => string) => {
+    const messages = getValidationMessages(t);
+    return z.object({
+        firstName: z.string()
+            .min(2, { message: messages.name.min })
+            .max(50, { message: messages.name.max })
+            .regex(/^[a-zA-Zà-üÀ-Ü' -]+$/, { message: messages.name.regex }),
+        lastName: z.string()
+            .min(2, { message: messages.name.min })
+            .max(50, { message: messages.name.max })
+            .regex(/^[a-zA-Zà-üÀ-Ü' -]+$/, { message: messages.name.regex }),
+        address: z.string()
+            .min(5, { message: messages.address.min })
+            .max(100, { message: messages.address.max }),
+        postalCode: z.string()
+            .min(3, { message: messages.postalCode.min })
+            .max(10, { message: messages.postalCode.max })
+            .regex(/^[a-zA-Z0-9- ]+$/, { message: messages.postalCode.regex }),
+        phone: z.string()
+            .min(8, { message: messages.phone.min })
+            .max(20, { message: messages.phone.max })
+            .regex(/^\+?[0-9]+$/, { message: messages.phone.regex }),
+        birthDate: z.string()
+            .regex(/^\d{4}-\d{2}-\d{2}$/, { message: messages.birthDate.regex }),
+    });
+};
 
-type ProfileFormValues = z.infer<typeof profileFormSchema>;
+type ProfileFormValues = z.infer<ReturnType<typeof createProfileFormSchema>>;
 
 export default function AccountPage() {
   const { user, isUserLoading } = useUser();
@@ -41,6 +83,8 @@ export default function AccountPage() {
   const { toast } = useToast();
   const { t } = useI18n();
 
+  const profileFormSchema = createProfileFormSchema(t);
+  
   const userDocRef = useMemoFirebase(() => {
     if (!firestore || !user) return null;
     return doc(firestore, 'users', user.uid);
@@ -58,6 +102,7 @@ export default function AccountPage() {
       phone: '',
       birthDate: '',
     },
+    mode: 'onChange',
   });
 
   useEffect(() => {
@@ -213,7 +258,7 @@ export default function AccountPage() {
                       </FormItem>
                     )}
                   />
-                  <Button type="submit" disabled={form.formState.isSubmitting}>
+                  <Button type="submit" disabled={!form.formState.isValid || form.formState.isSubmitting}>
                     {form.formState.isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                     {form.formState.isSubmitting ? t('Account.profile.submitButtonSubmitting') : t('Account.profile.submitButton')}
                   </Button>
@@ -238,3 +283,5 @@ export default function AccountPage() {
     </div>
   );
 }
+
+    
