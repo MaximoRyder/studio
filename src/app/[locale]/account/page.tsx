@@ -120,7 +120,8 @@ export default function AccountPage() {
          if (userData.birthDate instanceof Timestamp) {
           birthDateValue = userData.birthDate.toDate();
         } else if (typeof userData.birthDate === 'string') {
-          birthDateValue = new Date(userData.birthDate);
+          // Add a time part to avoid timezone issues where it might be off by one day
+          birthDateValue = new Date(`${userData.birthDate}T12:00:00`);
         }
       }
 
