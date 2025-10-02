@@ -5,7 +5,8 @@ import { getMessagesForLocale, type Locale } from '@/lib/messages';
 
 export const revalidate = 3600; // Revalidate data at most once per hour
 
-export default async function HomePage({params: {locale}}: {params: {locale: string}}) {
+export default async function HomePage({params}: {params: {locale: string}}) {
+  const { locale } = params;
   const products: Product[] = await getProducts(locale as Locale);
   const messages = getMessagesForLocale(locale as Locale);
 

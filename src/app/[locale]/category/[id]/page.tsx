@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getProductsByCategory, getCategories } from '@/lib/data';
+import { getProductsByCategory } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import ProductCard from '@/components/ProductCard';
 import type { Locale } from '@/lib/messages';
@@ -13,23 +13,23 @@ export default function CategoryPage({ params }: { params: { id: string, locale:
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const { t } = useI18n();
+  const { id, locale } = params;
 
   useEffect(() => {
     async function fetchData() {
       setLoading(true);
-      const allCategories = await getCategories();
-      if (!allCategories.includes(params.id)) {
-        notFound();
-        return;
+      const fetchedProducts = await getProductsByCategory(id, locale as Locale);
+       if (fetchedProducts.length === 0) {
+        // We show a "No products" message instead of 404
+        // to handle valid but empty categories.
       }
-      const fetchedProducts = await getProductsByCategory(params.id, params.locale as Locale);
       setProducts(fetchedProducts);
       setLoading(false);
     }
     fetchData();
-  }, [params.id, params.locale]);
+  }, [id, locale]);
 
-  const categoryName = products.length > 0 ? products[0].category : params.id.charAt(0).toUpperCase() + params.id.slice(1);
+  const categoryName = products.length > 0 ? products[0].category : id.charAt(0).toUpperCase() + id.slice(1);
 
   if (loading) {
     return (

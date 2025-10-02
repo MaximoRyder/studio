@@ -21,8 +21,9 @@ export async function generateStaticParams() {
 }
 
 export default async function ItemDetailPage({ params }: { params: { id:string, locale: string } }) {
-  const product = await getProductById(params.id, params.locale as Locale);
-  const messages = getMessagesForLocale(params.locale as Locale);
+  const { id, locale } = params;
+  const product = await getProductById(id, locale as Locale);
+  const messages = getMessagesForLocale(locale as Locale);
 
   if (!product) {
     notFound();
