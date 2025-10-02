@@ -2,6 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
+@import 'react-phone-number-input/style.css';
+
 @layer components {
   /* Custom styles for react-phone-number-input to match ShadCN */
   .PhoneInput {
