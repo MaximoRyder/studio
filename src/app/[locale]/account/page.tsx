@@ -19,7 +19,9 @@ import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Loader2, User, ShoppingBag } from 'lucide-react';
 import { useMemoFirebase } from '@/firebase/use-memo-firebase';
 import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
-import flags from 'react-phone-number-input/flags'
+import flags from 'react-phone-number-input/flags';
+import 'react-phone-number-input/style.css';
+
 
 const profileFormSchema = z.object({
   firstName: z.string().min(2, { message: 'First name must be at least 2 characters.' }),
@@ -200,6 +202,7 @@ export default function AccountPage() {
                                     international
                                     defaultCountry="US"
                                     placeholder={t('Account.profile.phonePlaceholder')}
+                                    className="PhoneInput"
                                   />
                                 )}
                               />
