@@ -6,12 +6,12 @@ const getProductData = async () => {
   const t = await getTranslations('Products');
   
   const productsData: Omit<Product, 'imageUrl' | 'imageHint' | 'description' | 'name'>[] = [
-    { id: 'laptop-pro-x', category: 'electronica', price: 1200, stock: 15 },
-    { id: 'smartphone-z', category: 'electronica', price: 850, stock: 25 },
-    { id: 'wireless-mouse', category: 'accesorios', price: 49.99, stock: 50 },
-    { id: 'mechanical-keyboard', category: 'accesorios', price: 129.99, stock: 30 },
-    { id: 'react-handbook', category: 'libros', price: 35.50, stock: 100 },
-    { id: 'clean-code', category: 'libros', price: 45.00, stock: 80 }
+    { id: 'laptop-pro-x', category: 'electronics', price: 1200, stock: 15 },
+    { id: 'smartphone-z', category: 'electronics', price: 850, stock: 25 },
+    { id: 'wireless-mouse', category: 'accessories', price: 49.99, stock: 50 },
+    { id: 'mechanical-keyboard', category: 'accessories', price: 129.99, stock: 30 },
+    { id: 'react-handbook', category: 'books', price: 35.50, stock: 100 },
+    { id: 'clean-code', category: 'books', price: 45.00, stock: 80 }
   ];
 
   return productsData.map(p => {

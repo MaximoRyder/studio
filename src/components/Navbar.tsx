@@ -13,9 +13,9 @@ import { useUser } from '@/firebase';
 import UserMenu from './UserMenu';
 
 const categories = [
-  { name: 'electronics', slug: 'electronica' },
-  { name: 'accessories', slug: 'accesorios' },
-  { name: 'books', slug: 'libros' },
+  { name: 'electronics', id: 'electronics' },
+  { name: 'accessories', id: 'accessories' },
+  { name: 'books', id: 'books' },
 ];
 
 export default function Navbar() {
@@ -48,11 +48,15 @@ export default function Navbar() {
           </Link>
           <nav className="hidden md:flex gap-4">
             {categories.map((category) => {
-              const isActive = pathname === `/category/${category.slug}`;
+              const categoryPath = `/category/${category.id}`;
+              const isActive = pathname === categoryPath;
               return (
                 <Link
-                  key={category.slug}
-                  href={`/category/${category.slug}`}
+                  key={category.id}
+                  href={{
+                    pathname: '/category/[id]',
+                    params: { id: category.id }
+                  }}
                   className={cn(
                     "text-sm font-medium transition-colors hover:text-primary",
                     isActive ? "text-primary" : "text-muted-foreground"
