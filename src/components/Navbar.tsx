@@ -1,0 +1,79 @@
+"use client";
+
+import Link from 'next/link';
+import { ShoppingCart, Package2 } from 'lucide-react';
+import { useCart } from '@/context/CartContext';
+import { Button } from '@/components/ui/button';
+import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { cn } from '@/lib/utils';
+
+const categories = [
+  { name: 'Electrónica', slug: 'electronica' },
+  { name: 'Accesorios', slug: 'accesorios' },
+  { name: 'Libros', slug: 'libros' },
+];
+
+export default function Navbar() {
+  const { cartCount } = useCart();
+  const pathname = usePathname();
+  const [isClient, setIsClient] = useState(false);
+  const [animateCart, setAnimateCart] = useState('');
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+  
+  useEffect(() => {
+    if (cartCount > 0) {
+      setAnimateCart('animate-bounce');
+      const timer = setTimeout(() => setAnimateCart(''), 500);
+      return () => clearTimeout(timer);
+    }
+  }, [cartCount]);
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b bg-card shadow-sm">
+      <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-6">
+          <Link href="/" className="flex items-center gap-2">
+            <Package2 className="h-6 w-6 text-primary" />
+            <span className="font-bold text-lg">eStoreFront</span>
+          </Link>
+          <nav className="hidden md:flex gap-4">
+            {categories.map((category) => {
+              const isActive = pathname === `/category/${category.slug}`;
+              return (
+                <Link
+                  key={category.slug}
+                  href={`/category/${category.slug}`}
+                  className={cn(
+                    "text-sm font-medium transition-colors hover:text-primary",
+                    isActive ? "text-primary" : "text-muted-foreground"
+                  )}
+                >
+                  {category.name}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+        <div className="flex items-center">
+          <Button variant="ghost" size="icon" asChild>
+            <Link href="/cart">
+              <div className="relative">
+                <ShoppingCart className="h-6 w-6" />
+                {isClient && cartCount > 0 && (
+                  <span className={`absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground ${animateCart}`}>
+                    {cartCount}
+                  </span>
+                )}
+              </div>
+              <span className="sr-only">Shopping Cart</span>
+            </Link>
+          </Button>
+        </div>
+      </div>
+    </header>
+  );
+}
