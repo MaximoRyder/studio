@@ -12,5 +12,32 @@
   "Login": { "title": "Login to your account", "description": "Enter your email and password to access your account.", "emailLabel": "Email", "passwordLabel": "Password", "forgotPassword": "Forgot password?", "submitButton": "Login", "submitting": "Logging in...", "noAccount": "Don't have an account?", "signUp": "Sign up", "toast": { "successTitle": "Login Successful", "successDescription": "Welcome back!", "errorTitle": "Login Failed", "errorDescription": "Please check your credentials and try again." } },
   "Register": { "title": "Create an account", "description": "Enter your email and password to create a new account.", "emailLabel": "Email", "passwordLabel": "Password", "submitButton": "Create account", "submitting": "Creating account...", "hasAccount": "Already have an account?", "signIn": "Sign in", "toast": { "successTitle": "Account Created", "successDescription": "Welcome! You can now log in.", "errorTitle": "Registration Failed" } },
   "ForgotPassword": { "title": "Forgot your password?", "description": "Enter your email address and we will send you a link to reset your password.", "emailLabel": "Email", "submitButton": "Send Reset Link", "submitting": "Sending...", "backToLogin": "Back to login", "emailSent": { "title": "Check your email", "description": "We've sent a password reset link to {email}.", "backToLogin": "Back to login" }, "toast": { "errorTitle": "Error sending email" } },
-  "UserMenu": { "signedInAs": "Signed in as", "logout": "Logout" }
+  "UserMenu": { "signedInAs": "Signed in as", "logout": "Logout", "myAccount": "My Account" },
+  "Account": {
+    "title": "My Account",
+    "profile": {
+      "title": "Profile",
+      "description": "Manage your personal information and contact details.",
+      "firstNameLabel": "First Name",
+      "firstNamePlaceholder": "Your first name",
+      "lastNameLabel": "Last Name",
+      "lastNamePlaceholder": "Your last name",
+      "addressLabel": "Address",
+      "addressPlaceholder": "123 Main St, Anytown, USA",
+      "postalCodeLabel": "Postal Code",
+      "phoneLabel": "Phone Number",
+      "birthDateLabel": "Date of Birth",
+      "birthDateDescription": "Please use YYYY-MM-DD format.",
+      "submitButton": "Save Changes",
+      "toast": {
+        "successTitle": "Profile Updated",
+        "successDescription": "Your information has been saved successfully."
+      }
+    },
+    "orders": {
+      "title": "My Orders",
+      "description": "View your order history and track their status.",
+      "noOrders": "You haven't placed any orders yet."
+    }
+  }
 }

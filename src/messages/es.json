@@ -12,5 +12,32 @@
   "Login": { "title": "Inicia sesión en tu cuenta", "description": "Ingresa tu correo y contraseña para acceder a tu cuenta.", "emailLabel": "Correo electrónico", "passwordLabel": "Contraseña", "forgotPassword": "¿Olvidaste tu contraseña?", "submitButton": "Iniciar Sesión", "submitting": "Iniciando sesión...", "noAccount": "¿No tienes una cuenta?", "signUp": "Regístrate", "toast": { "successTitle": "Inicio de Sesión Exitoso", "successDescription": "¡Bienvenido de nuevo!", "errorTitle": "Error al Iniciar Sesión", "errorDescription": "Por favor, verifica tus credenciales e intenta de nuevo." } },
   "Register": { "title": "Crea una cuenta", "description": "Ingresa tu correo y contraseña para crear una nueva cuenta.", "emailLabel": "Correo electrónico", "passwordLabel": "Contraseña", "submitButton": "Crear cuenta", "submitting": "Creando cuenta...", "hasAccount": "¿Ya tienes una cuenta?", "signIn": "Inicia sesión", "toast": { "successTitle": "Cuenta Creada", "successDescription": "¡Bienvenido! Ya puedes iniciar sesión.", "errorTitle": "Error en el Registro" } },
   "ForgotPassword": { "title": "¿Olvidaste tu contraseña?", "description": "Ingresa tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.", "emailLabel": "Correo electrónico", "submitButton": "Enviar enlace", "submitting": "Enviando...", "backToLogin": "Volver a iniciar sesión", "emailSent": { "title": "Revisa tu correo", "description": "Hemos enviado un enlace para restablecer la contraseña a {email}.", "backToLogin": "Volver a iniciar sesión" }, "toast": { "errorTitle": "Error al enviar el correo" } },
-  "UserMenu": { "signedInAs": "Sesión iniciada como", "logout": "Cerrar sesión" }
+  "UserMenu": { "signedInAs": "Sesión iniciada como", "logout": "Cerrar sesión", "myAccount": "Mi Cuenta" },
+  "Account": {
+    "title": "Mi Cuenta",
+    "profile": {
+      "title": "Perfil",
+      "description": "Gestiona tu información personal y datos de contacto.",
+      "firstNameLabel": "Nombre",
+      "firstNamePlaceholder": "Tu nombre",
+      "lastNameLabel": "Apellido",
+      "lastNamePlaceholder": "Tu apellido",
+      "addressLabel": "Dirección",
+      "addressPlaceholder": "Calle Falsa 123, Ciudad Cualquiera",
+      "postalCodeLabel": "Código Postal",
+      "phoneLabel": "Número de Teléfono",
+      "birthDateLabel": "Fecha de Nacimiento",
+      "birthDateDescription": "Por favor, usa el formato AAAA-MM-DD.",
+      "submitButton": "Guardar Cambios",
+      "toast": {
+        "successTitle": "Perfil Actualizado",
+        "successDescription": "Tu información ha sido guardada correctamente."
+      }
+    },
+    "orders": {
+      "title": "Mis Pedidos",
+      "description": "Consulta tu historial de pedidos y su estado.",
+      "noOrders": "Todavía no has realizado ningún pedido."
+    }
+  }
 }

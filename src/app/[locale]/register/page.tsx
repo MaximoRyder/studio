@@ -2,7 +2,7 @@
 
 import {useState} from 'react';
 import {useRouter} from 'next/navigation';
-import {initiateEmailSignUp, useAuth} from '@/firebase';
+import {initiateEmailSignUp, useAuth, useFirestore} from '@/firebase';
 import {Button} from '@/components/ui/button';
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
 import {Input} from '@/components/ui/input';
@@ -10,12 +10,15 @@ import {Label} from '@/components/ui/label';
 import {useToast} from '@/hooks/use-toast';
 import {useI18n} from '@/context/I18nContext';
 import Link from 'next/link';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { setDoc, doc } from 'firebase/firestore';
 
 export default function RegisterPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const auth = useAuth();
+  const firestore = useFirestore();
   const router = useRouter();
   const {toast} = useToast();
   const { t } = useI18n();
@@ -24,8 +27,22 @@ export default function RegisterPage() {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      // We don't await this, the state change will be handled by the auth listener
-      initiateEmailSignUp(auth, email, password);
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+
+      // Create a user document in Firestore
+      await setDoc(doc(firestore, "users", user.uid), {
+        id: user.uid,
+        email: user.email,
+        role: 'customer',
+        firstName: '',
+        lastName: '',
+        birthDate: '',
+        address: '',
+        postalCode: '',
+        phone: ''
+      });
+
       toast({
         title: t('Register.toast.successTitle'),
         description: t('Register.toast.successDescription'),

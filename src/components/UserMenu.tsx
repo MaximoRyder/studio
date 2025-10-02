@@ -14,6 +14,8 @@ import {useUser, useAuth} from '@/firebase';
 import {signOut} from 'firebase/auth';
 import {useRouter} from 'next/navigation';
 import { useI18n } from '@/context/I18nContext';
+import Link from 'next/link';
+import { User, LogOut } from 'lucide-react';
 
 export default function UserMenu() {
   const {user} = useUser();
@@ -53,7 +55,17 @@ export default function UserMenu() {
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={handleLogout}>{t('UserMenu.logout')}</DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/account">
+            <User className="mr-2 h-4 w-4" />
+            <span>{t('UserMenu.myAccount')}</span>
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={handleLogout}>
+          <LogOut className="mr-2 h-4 w-4" />
+          <span>{t('UserMenu.logout')}</span>
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
