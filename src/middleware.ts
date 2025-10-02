@@ -1,15 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
+import Negotiator from 'negotiator';
+import { locales } from './lib/messages';
 
-const locales = ['en', 'es', 'pt'];
 const defaultLocale = 'en';
 
 function getLocale(request: NextRequest) {
   const negotiatorHeaders: Record<string, string> = {};
   request.headers.forEach((value, key) => (negotiatorHeaders[key] = value));
 
-  // @ts-ignore locales are readonly
   const languages = new Negotiator({ headers: negotiatorHeaders }).languages(
-    locales
+    [...locales]
   );
 
   return languages[0] || defaultLocale;
@@ -39,10 +39,3 @@ export const config = {
     // '/'
   ],
 };
-
-// This is a placeholder for the negotiator library as we can't import it
-// The logic for getLocale will not work correctly without it.
-declare class Negotiator {
-    constructor(options: { headers: Record<string, string> });
-    languages(locales: string[]): string[];
-}
