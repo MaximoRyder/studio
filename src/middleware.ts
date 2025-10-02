@@ -6,17 +6,22 @@ export default createMiddleware({
   locales,
  
   // Used when no locale matches
-  defaultLocale: 'en',
-  localePrefix: 'as-needed',
-  localeDetection: true,
+  defaultLocale: 'en'
 });
  
 export const config = {
   // Match only internationalized pathnames
   matcher: [
-    // Match all pathnames except for
-    // - … if they start with `/api`, `/_next` or `/_vercel`
-    // - … the ones containing a dot (e.g. `favicon.ico`)
-    '/((?!api|_next|_vercel|.*\\..*).*)'
+    // Enable a redirect to a matching locale at the root
+    '/',
+
+    // Set a cookie to remember the previous locale for
+    // all outgoing requests that have a dynamic segment
+    // '/(de|en)/:path*',
+    '/(en|es|pt)/:path*',
+
+    // Enable redirects that add a locale prefix
+    // (e.g. `/pathnames` -> `/en/pathnames`)
+    '/((?!_next|.*\\..*).*)'
   ]
 };
