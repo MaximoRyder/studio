@@ -1,14 +1,66 @@
-import {getRequestConfig} from 'next-intl/server';
 import {notFound} from 'next/navigation';
- 
+import {getRequestConfig} from 'next-intl/server';
+
 // Can be imported from a shared config
-const locales = ['en', 'es', 'pt'];
- 
+export const locales = ['en', 'es', 'pt'];
+
+const messages = {
+  en: {
+    "Navbar": { "electronics": "Electronics", "accessories": "Accessories", "books": "Books", "shoppingCart": "Shopping Cart", "login": "Login" },
+    "ProductCard": { "add": "Add", "outOfStock": "Out of Stock", "areYouSure": "Are you sure?", "removeItemConfirmation": "Do you want to remove the product \"{productName}\" from your cart? This action cannot be undone.", "cancel": "Cancel", "remove": "Remove" },
+    "Product": { "addToCart": "Add to cart", "outOfStock": "Out of stock", "available": "{stock} available", "inStock": "In Stock" },
+    "Category": { "title": "Category: {categoryName}", "noProducts": "No Products", "noProductsDescription": "There are currently no products in this category." },
+    "Cart": { "title": "Your Cart ({count})", "emptyTitle": "Your cart is empty", "emptyDescription": "Looks like you haven't added anything to your cart yet.", "startShopping": "Start Shopping", "orderSummary": "Order Summary", "subtotal": "Subtotal", "shipping": "Shipping", "free": "Free", "total": "Total", "checkout": "Checkout", "clearCart": "Clear Cart", "removeItem": "Remove item", "areYouSure": "Are you sure?", "removeItemConfirmation": "Do you want to remove the product \"{productName}\" from your cart? This action cannot be undone.", "clearCartConfirmationTitle": "Are you sure?", "clearCartConfirmationDescription": "This action will remove all products from your cart and cannot be undone.", "cancel": "Cancel", "remove": "Remove", "confirmClear": "Clear Cart" },
+    "Home": { "allProducts": "All Products" },
+    "Toast": { "stockError": { "title": "Insufficient stock", "description": "You cannot add more than {stock} units of this product.", "available": "Only {stock} units available." }, "productAdded": { "title": "Product added", "description": "{productName} has been added to the cart." }, "productRemoved": { "title": "Product removed", "description": "The product \"{productName}\" has been removed from the cart." } },
+    "LanguageSwitcher": { "label": "Language", "en": "English", "es": "Spanish", "pt": "Portuguese" },
+    "Products": { "laptop-pro-x": { "name": "Laptop Pro X", "description": "Powerful laptop for professionals with a next-generation processor and retina display." }, "smartphone-z": { "name": "Smartphone Z", "description": "The latest smartphone with a 108MP camera and a 6.7-inch OLED screen." }, "wireless-mouse": { "name": "Wireless Mouse", "description": "Ergonomic wireless mouse with long battery life and high precision." }, "mechanical-keyboard": { "name": "RGB Mechanical Keyboard", "description": "Mechanical gaming keyboard with customizable RGB backlighting and Cherry MX switches." }, "react-handbook": { "name": "React Handbook", "description": "A complete guide to learning React from scratch to advanced concepts." }, "clean-code": { "name": "Clean Code", "description": "Robert C. Martin's classic book on how to write readable and maintainable software code." } },
+    "Footer": { "copyright": "© {year} eStoreFront. All rights reserved." },
+    "Login": { "title": "Login to your account", "description": "Enter your email and password to access your account.", "emailLabel": "Email", "passwordLabel": "Password", "forgotPassword": "Forgot password?", "submitButton": "Login", "submitting": "Logging in...", "noAccount": "Don't have an account?", "signUp": "Sign up", "toast": { "successTitle": "Login Successful", "successDescription": "Welcome back!", "errorTitle": "Login Failed", "errorDescription": "Please check your credentials and try again." } },
+    "Register": { "title": "Create an account", "description": "Enter your email and password to create a new account.", "emailLabel": "Email", "passwordLabel": "Password", "submitButton": "Create account", "submitting": "Creating account...", "hasAccount": "Already have an account?", "signIn": "Sign in", "toast": { "successTitle": "Account Created", "successDescription": "Welcome! You can now log in.", "errorTitle": "Registration Failed" } },
+    "ForgotPassword": { "title": "Forgot your password?", "description": "Enter your email address and we will send you a link to reset your password.", "emailLabel": "Email", "submitButton": "Send Reset Link", "submitting": "Sending...", "backToLogin": "Back to login", "emailSent": { "title": "Check your email", "description": "We've sent a password reset link to {email}.", "backToLogin": "Back to login" }, "toast": { "errorTitle": "Error sending email" } },
+    "UserMenu": { "signedInAs": "Signed in as", "logout": "Logout" }
+  },
+  es: {
+    "Navbar": { "electronics": "Electrónica", "accessories": "Accesorios", "books": "Libros", "shoppingCart": "Carrito de compras", "login": "Iniciar Sesión" },
+    "ProductCard": { "add": "Añadir", "outOfStock": "Sin stock", "areYouSure": "¿Estás seguro?", "removeItemConfirmation": "¿Deseas eliminar el producto \"{productName}\" de tu carrito? Esta acción no se puede deshacer.", "cancel": "Cancelar", "remove": "Eliminar" },
+    "Product": { "addToCart": "Agregar al carrito", "outOfStock": "Sin stock", "available": "{stock} disponibles", "inStock": "En stock" },
+    "Category": { "title": "Categoría: {categoryName}", "noProducts": "Sin Productos", "noProductsDescription": "Actualmente no hay productos en esta categoría." },
+    "Cart": { "title": "Tu Carrito ({count})", "emptyTitle": "Tu carrito está vacío", "emptyDescription": "Parece que aún no has añadido nada a tu carrito.", "startShopping": "Empezar a comprar", "orderSummary": "Resumen del Pedido", "subtotal": "Subtotal", "shipping": "Envío", "free": "Gratis", "total": "Total", "checkout": "Finalizar Compra", "clearCart": "Vaciar Carrito", "removeItem": "Eliminar producto", "areYouSure": "¿Estás seguro?", "removeItemConfirmation": "¿Deseas eliminar el producto \"{productName}\" de tu carrito? Esta acción no se puede deshacer.", "clearCartConfirmationTitle": "¿Estás seguro?", "clearCartConfirmationDescription": "Esta acción eliminará todos los productos de tu carrito y no se puede deshacer.", "cancel": "Cancelar", "remove": "Eliminar", "confirmClear": "Vaciar Carrito" },
+    "Home": { "allProducts": "Todos los Productos" },
+    "Toast": { "stockError": { "title": "Stock insuficiente", "description": "No puedes agregar más de {stock} unidades de este producto.", "available": "Solo hay {stock} unidades disponibles." }, "productAdded": { "title": "Producto añadido", "description": "{productName} ha sido añadido al carrito." }, "productRemoved": { "title": "Producto eliminado", "description": "El producto \"{productName}\" ha sido eliminado del carrito." } },
+    "LanguageSwitcher": { "label": "Idioma", "en": "Inglés", "es": "Español", "pt": "Portugués" },
+    "Products": { "laptop-pro-x": { "name": "Laptop Pro X", "description": "Potente laptop para profesionales con procesador de última generación y pantalla retina." }, "smartphone-z": { "name": "Smartphone Z", "description": "El último smartphone con cámara de 108MP y pantalla OLED de 6.7 pulgadas." }, "wireless-mouse": { "name": "Ratón Inalámbrico", "description": "Ratón ergonómico inalámbrico con batería de larga duración y alta precisión." }, "mechanical-keyboard": { "name": "Teclado Mecánico RGB", "description": "Teclado mecánico para gaming con retroiluminación RGB personalizable y switches Cherry MX." }, "react-handbook": { "name": "Manual de React", "description": "Una guía completa para aprender React desde cero hasta conceptos avanzados." }, "clean-code": { "name": "Código Limpio", "description": "El libro clásico de Robert C. Martin sobre cómo escribir código de software mantenible y legible." } },
+    "Footer": { "copyright": "© {year} eStoreFront. Todos los derechos reservados." },
+    "Login": { "title": "Inicia sesión en tu cuenta", "description": "Ingresa tu correo y contraseña para acceder a tu cuenta.", "emailLabel": "Correo electrónico", "passwordLabel": "Contraseña", "forgotPassword": "¿Olvidaste tu contraseña?", "submitButton": "Iniciar Sesión", "submitting": "Iniciando sesión...", "noAccount": "¿No tienes una cuenta?", "signUp": "Regístrate", "toast": { "successTitle": "Inicio de Sesión Exitoso", "successDescription": "¡Bienvenido de nuevo!", "errorTitle": "Error al Iniciar Sesión", "errorDescription": "Por favor, verifica tus credenciales e intenta de nuevo." } },
+    "Register": { "title": "Crea una cuenta", "description": "Ingresa tu correo y contraseña para crear una nueva cuenta.", "emailLabel": "Correo electrónico", "passwordLabel": "Contraseña", "submitButton": "Crear cuenta", "submitting": "Creando cuenta...", "hasAccount": "¿Ya tienes una cuenta?", "signIn": "Inicia sesión", "toast": { "successTitle": "Cuenta Creada", "successDescription": "¡Bienvenido! Ya puedes iniciar sesión.", "errorTitle": "Error en el Registro" } },
+    "ForgotPassword": { "title": "¿Olvidaste tu contraseña?", "description": "Ingresa tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.", "emailLabel": "Correo electrónico", "submitButton": "Enviar enlace", "submitting": "Enviando...", "backToLogin": "Volver a iniciar sesión", "emailSent": { "title": "Revisa tu correo", "description": "Hemos enviado un enlace para restablecer la contraseña a {email}.", "backToLogin": "Volver a iniciar sesión" }, "toast": { "errorTitle": "Error al enviar el correo" } },
+    "UserMenu": { "signedInAs": "Sesión iniciada como", "logout": "Cerrar sesión" }
+  },
+  pt: {
+    "Navbar": { "electronics": "Eletrônicos", "accessories": "Acessórios", "books": "Livros", "shoppingCart": "Carrinho de compras", "login": "Login" },
+    "ProductCard": { "add": "Adicionar", "outOfStock": "Esgotado", "areYouSure": "Você tem certeza?", "removeItemConfirmation": "Deseja remover o produto \"{productName}\" do seu carrinho? Esta ação não pode ser desfeita.", "cancel": "Cancelar", "remove": "Remover" },
+    "Product": { "addToCart": "Adicionar ao carrinho", "outOfStock": "Esgotado", "available": "{stock} disponíveis", "inStock": "Em estoque" },
+    "Category": { "title": "Categoria: {categoryName}", "noProducts": "Nenhum produto", "noProductsDescription": "Atualmente não há produtos nesta categoria." },
+    "Cart": { "title": "Seu Carrinho ({count})", "emptyTitle": "Seu carrinho está vazio", "emptyDescription": "Parece que você ainda não adicionou nada ao seu carrinho.", "startShopping": "Comece a comprar", "orderSummary": "Resumo do Pedido", "subtotal": "Subtotal", "shipping": "Envio", "free": "Grátis", "total": "Total", "checkout": "Finalizar Compra", "clearCart": "Esvaziar Carrinho", "removeItem": "Remover item", "areYouSure": "Você tem certeza?", "removeItemConfirmation": "Deseja remover o produto \"{productName}\" do seu carrinho? Esta ação não pode ser desfeita.", "clearCartConfirmationTitle": "Você tem certeza?", "clearCartConfirmationDescription": "Esta ação removerá todos os produtos do seu carrinho e não pode ser desfeita.", "cancel": "Cancelar", "remove": "Remover", "confirmClear": "Esvaziar Carrinho" },
+    "Home": { "allProducts": "Todos os Produtos" },
+    "Toast": { "stockError": { "title": "Estoque insuficiente", "description": "Você não pode adicionar mais de {stock} unidades deste produto.", "available": "Apenas {stock} unidades disponíveis." }, "productAdded": { "title": "Produto adicionado", "description": "{productName} foi adicionado ao carrinho." }, "productRemoved": { "title": "Produto removido", "description": "O produto \"{productName}\" foi removido do carrinho." } },
+    "LanguageSwitcher": { "label": "Idioma", "en": "Inglês", "es": "Espanhol", "pt": "Português" },
+    "Products": { "laptop-pro-x": { "name": "Laptop Pro X", "description": "Laptop potente para profissionais com processador de última geração e tela retina." }, "smartphone-z": { "name": "Smartphone Z", "description": "O smartphone mais recente com câmera de 108MP e tela OLED de 6.7 polegadas." }, "wireless-mouse": { "name": "Mouse sem Fio", "description": "Mouse ergonômico sem fio com bateria de longa duração e alta precisão." }, "mechanical-keyboard": { "name": "Teclado Mecânico RGB", "description": "Teclado mecânico para jogos com retroiluminação RGB personalizável e switches Cherry MX." }, "react-handbook": { "name": "Manual do React", "description": "Um guia completo para aprender React do zero aos conceitos avançados." }, "clean-code": { "name": "Código Limpo", "description": "O livro clássico de Robert C. Martin sobre como escrever código de software legível e de fácil manutenção." } },
+    "Footer": { "copyright": "© {year} eStoreFront. Todos os direitos reservados." },
+    "Login": { "title": "Faça login em sua conta", "description": "Digite seu e-mail e senha para acessar sua conta.", "emailLabel": "E-mail", "passwordLabel": "Senha", "forgotPassword": "Esqueceu a senha?", "submitButton": "Login", "submitting": "Fazendo login...", "noAccount": "Não tem uma conta?", "signUp": "Cadastre-se", "toast": { "successTitle": "Login bem-sucedido", "successDescription": "Bem-vindo de volta!", "errorTitle": "Falha no Login", "errorDescription": "Por favor, verifique suas credenciais e tente novamente." } },
+    "Register": { "title": "Criar uma conta", "description": "Digite seu e-mail e senha para criar uma nova conta.", "emailLabel": "E-mail", "passwordLabel": "Senha", "submitButton": "Criar conta", "submitting": "Criando conta...", "hasAccount": "Já tem uma conta?", "signIn": "Faça login", "toast": { "successTitle": "Conta Criada", "successDescription": "Bem-vindo! Agora você pode fazer login.", "errorTitle": "Falha no Cadastro" } },
+    "ForgotPassword": { "title": "Esqueceu sua senha?", "description": "Digite seu endereço de e-mail e enviaremos um link para redefinir sua senha.", "emailLabel": "E-mail", "submitButton": "Enviar Link de Redefinição", "submitting": "Enviando...", "backToLogin": "Voltar para o login", "emailSent": { "title": "Verifique seu e-mail", "description": "Enviamos um link de redefinição de senha para {email}.", "backToLogin": "Voltar para o login" }, "toast": { "errorTitle": "Erro ao enviar e-mail" } },
+    "UserMenu": { "signedInAs": "Logado como", "logout": "Sair" }
+  }
+};
+
 export default getRequestConfig(async ({locale}) => {
-  // Validate that the incoming `locale` parameter is valid
-  if (!locales.includes(locale as any)) notFound();
- 
+  if (!locales.includes(locale as any)) {
+    notFound();
+  }
+
   return {
-    messages: (await import(`./messages/${locale}.json`)).default
+    messages: messages[locale as keyof typeof messages]
   };
 });
