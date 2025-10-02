@@ -13,6 +13,7 @@ import { useUser } from '@/firebase';
 import UserMenu from './UserMenu';
 import { useI18n } from '@/context/I18nContext';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
+import { Separator } from './ui/separator';
 
 const categories = [
   { name: 'electronics', id: 'electronics' },
@@ -48,6 +49,12 @@ export default function Navbar() {
       </Link>
     </SheetClose>
   );
+  
+  const AuthButtons = () => (
+     isClient && !isUserLoading && (
+        user ? <UserMenu /> : <Button asChild><Link href="/login">{t('Navbar.login')}</Link></Button>
+      )
+  );
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-card shadow-sm">
@@ -60,7 +67,7 @@ export default function Navbar() {
                 <span className="sr-only">Open main menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="left">
+            <SheetContent side="left" className="flex flex-col">
               <nav className="grid gap-6 text-lg font-medium mt-6">
                 <NavLink href="/" className="flex items-center gap-2 text-lg font-semibold">
                   <Package2 className="h-6 w-6 text-primary" />
@@ -83,6 +90,13 @@ export default function Navbar() {
                     );
                 })}
               </nav>
+              <div className="mt-auto space-y-4">
+                <Separator />
+                 <div className="flex items-center justify-between">
+                    <AuthButtons />
+                    <LanguageSwitcher />
+                </div>
+              </div>
             </SheetContent>
           </Sheet>
           <Link href="/" className="flex items-center gap-2">
@@ -111,7 +125,9 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <LanguageSwitcher />
+          <div className="hidden md:block">
+            <LanguageSwitcher />
+          </div>
           <Button variant="ghost" size="icon" asChild>
             <Link href="/cart">
               <div className="relative">
@@ -125,9 +141,9 @@ export default function Navbar() {
               <span className="sr-only">{t('Navbar.shoppingCart')}</span>
             </Link>
           </Button>
-          {isClient && !isUserLoading && (
-            user ? <UserMenu /> : <Button asChild><Link href="/login">{t('Navbar.login')}</Link></Button>
-          )}
+          <div className="hidden md:block">
+            <AuthButtons />
+          </div>
         </div>
       </div>
     </header>
