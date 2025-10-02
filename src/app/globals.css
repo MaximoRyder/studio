@@ -117,3 +117,11 @@ html, body {
 .react-tel-input .country-list .country.highlight {
     @apply !bg-accent !text-accent-foreground;
 }
+
+.react-tel-input .search {
+    @apply !bg-transparent !text-foreground !border-b !border-border focus:!border-ring !mx-2 !w-auto;
+}
+
+.react-tel-input .search:focus {
+    @apply !shadow-none;
+}

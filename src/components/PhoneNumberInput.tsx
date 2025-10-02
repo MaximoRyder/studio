@@ -20,13 +20,13 @@ const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProp
     return (
       <div className={cn(error && '[&_.form-control]:!border-destructive')}>
         <PhoneInput
-          country={'us'}
           value={value}
           onChange={onChange}
           disabled={disabled}
           enableAreaCodes={false}
           disableCountryCode={false}
           enableTerritories={false}
+          placeholder="Enter phone number"
           inputProps={{
             ref: ref,
             name: 'phone',
@@ -34,10 +34,10 @@ const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProp
           inputClass={cn(
             'flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
           )}
-          containerClass="w-full !relative"
+          containerClass="w-full"
           buttonClass="!border-input !bg-background hover:!bg-muted"
-          dropdownClass="!bg-popover !text-popover-foreground !top-10"
-          searchClass="!bg-popover-foreground/10 !text-popover-foreground"
+          dropdownClass="!bg-popover !text-popover-foreground !shadow-md !top-10"
+          searchClass="!bg-transparent !text-popover-foreground"
         />
       </div>
     );
