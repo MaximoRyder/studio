@@ -92,24 +92,38 @@ html, body {
   }
 }
 
-/* Styles for react-phone-input-2 */
-.react-tel-input .form-control {
-    @apply !bg-background !text-base !w-full !h-10 !rounded-md !border-input !text-foreground focus:!ring-2 focus:!ring-ring focus:!ring-offset-2 focus:!border-ring;
+/* Styles for react-phone-input-2 to match ShadCN */
+.phone-input-container {
+    @apply flex h-10 w-full items-center rounded-md border border-input bg-background text-base ring-offset-background transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 md:text-sm;
 }
 
-.react-tel-input .form-control:focus {
-    box-shadow: none !important;
+.phone-input-container .react-tel-input .form-control {
+    @apply !w-full !h-auto !bg-transparent !border-none !text-base !text-foreground placeholder:!text-muted-foreground !pl-2;
 }
 
-.react-tel-input .flag-dropdown {
-    @apply !bg-background !border-input !rounded-l-md;
+.phone-input-container:focus-within {
+    border-color: hsl(var(--ring));
 }
 
-.react-tel-input .flag-dropdown.open,
-.react-tel-input .flag-dropdown:hover {
+.phone-input-container .react-tel-input .flag-dropdown {
+    @apply !bg-transparent !border-none;
+}
+
+.phone-input-container .react-tel-input .flag-dropdown.open,
+.phone-input-container .react-tel-input .flag-dropdown:hover {
     @apply !bg-secondary;
 }
 
+.phone-input-container .react-tel-input .selected-flag {
+    @apply !rounded-l-md !pl-3;
+}
+.phone-input-container .react-tel-input .selected-flag:hover,
+.phone-input-container .react-tel-input .selected-flag:focus {
+    @apply !bg-secondary;
+}
+
+
+/* General library styles */
 .react-tel-input .country-list {
     @apply !bg-popover !text-popover-foreground !shadow-md;
 }
@@ -125,7 +139,7 @@ html, body {
 .react-tel-input .search {
     @apply !bg-transparent !text-foreground !border-b !border-border focus:!border-ring !mx-2 !w-auto;
 }
-
 .react-tel-input .search:focus {
     @apply !shadow-none;
 }
+

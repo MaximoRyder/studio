@@ -20,7 +20,7 @@ const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProp
     const { t } = useI18n();
 
     return (
-      <div className={cn(error && '[&_.form-control]:!border-destructive')}>
+      <div className={cn("phone-input-container", error && '!border-destructive')}>
         <PhoneInput
           value={value}
           onChange={onChange}
@@ -33,13 +33,11 @@ const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProp
             ref: ref,
             name: 'phone',
           }}
-          inputClass={cn(
-            'flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
-          )}
+          inputClass="form-control"
           containerClass="w-full"
-          buttonClass="!border-input !bg-background hover:!bg-muted"
+          buttonClass="flag-dropdown"
           dropdownClass="!bg-popover !text-popover-foreground !shadow-md !top-10"
-          searchClass="!bg-transparent !text-popover-foreground"
+          searchClass="!bg-transparent !text-popover-foreground !border-b !border-border focus:!border-ring !mx-2 !w-auto"
         />
       </div>
     );
