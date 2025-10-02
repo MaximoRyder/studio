@@ -97,6 +97,10 @@ html, body {
     @apply !bg-background !text-base !w-full !h-10 !rounded-md !border-input !text-foreground focus:!ring-2 focus:!ring-ring focus:!ring-offset-2 focus:!border-ring;
 }
 
+.react-tel-input .form-control:focus {
+    box-shadow: none !important;
+}
+
 .react-tel-input .flag-dropdown {
     @apply !bg-background !border-input !rounded-l-md;
 }
