@@ -1,9 +1,9 @@
 import {notFound} from 'next/navigation';
 import {getRequestConfig} from 'next-intl/server';
-
+ 
 // Can be imported from a shared config
 export const locales = ['en', 'es', 'pt'];
-
+ 
 const messages = {
   en: {
     "Navbar": { "electronics": "Electronics", "accessories": "Accessories", "books": "Books", "shoppingCart": "Shopping Cart", "login": "Login" },
@@ -54,12 +54,12 @@ const messages = {
     "UserMenu": { "signedInAs": "Logado como", "logout": "Sair" }
   }
 };
-
+ 
 export default getRequestConfig(async ({locale}) => {
   if (!locales.includes(locale as any)) {
     notFound();
   }
-
+ 
   return {
     messages: messages[locale as keyof typeof messages]
   };

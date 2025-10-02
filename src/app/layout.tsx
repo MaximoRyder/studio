@@ -1,7 +1,5 @@
 
 import type { Metadata } from 'next';
-import { CartProvider } from '@/context/CartContext';
-import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
 import { FirebaseClientProvider } from '@/firebase';
 
