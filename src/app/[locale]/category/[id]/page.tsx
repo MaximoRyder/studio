@@ -1,24 +1,27 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useParams } from 'next/navigation';
 import { getProductsByCategory } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import ProductCard from '@/components/ProductCard';
 import type { Locale } from '@/lib/messages';
 import { useI18n } from '@/context/I18nContext';
-import { notFound } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 
-export default function CategoryPage({ params }: { params: { id: string, locale: string } }) {
+export default function CategoryPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const { t } = useI18n();
-  const { id, locale } = params;
+  const params = useParams();
+  const id = params.id as string;
+  const locale = params.locale as Locale;
 
   useEffect(() => {
     async function fetchData() {
+      if (!id || !locale) return;
       setLoading(true);
-      const fetchedProducts = await getProductsByCategory(id, locale as Locale);
+      const fetchedProducts = await getProductsByCategory(id, locale);
        if (fetchedProducts.length === 0) {
         // We show a "No products" message instead of 404
         // to handle valid but empty categories.
