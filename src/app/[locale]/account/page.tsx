@@ -58,7 +58,7 @@ const createProfileFormSchema = (t: (key: string, values?: Record<string, string
             .regex(/^[a-zA-Zà-üÀ-Ü' -]+$/, { message: messages.name.regex }),
         lastName: z.string()
             .min(2, { message: messages.name.min })
-            \ .max(50, { message: messages.name.max })
+            .max(50, { message: messages.name.max })
             .regex(/^[a-zA-Zà-üÀ-Ü' -]+$/, { message: messages.name.regex }),
         address: z.string()
             .min(5, { message: messages.address.min })
@@ -283,5 +283,7 @@ export default function AccountPage() {
     </div>
   );
 }
+
+    
 
     
