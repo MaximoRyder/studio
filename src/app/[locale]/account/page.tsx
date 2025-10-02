@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { useUser, useFirestore, useFirebaseApp } from '@/firebase';
+import { useUser, useFirestore } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import { useDoc } from '@/firebase/firestore/use-doc';
 import { useForm } from 'react-hook-form';
@@ -18,13 +18,14 @@ import { useI18n } from '@/context/I18nContext';
 import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Loader2, User, ShoppingBag } from 'lucide-react';
 import { useMemoFirebase } from '@/firebase/use-memo-firebase';
+import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
 
 const profileFormSchema = z.object({
   firstName: z.string().min(2, { message: 'First name must be at least 2 characters.' }),
   lastName: z.string().min(2, { message: 'Last name must be at least 2 characters.' }),
   address: z.string().min(5, { message: 'Address is too short.' }),
   postalCode: z.string().min(4, { message: 'Postal code is too short.' }),
-  phone: z.string().min(7, { message: 'Phone number is too short.' }),
+  phone: z.string().refine(isValidPhoneNumber, { message: 'Invalid phone number.' }),
   birthDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, { message: 'Please use YYYY-MM-DD format.' }),
 });
 
@@ -78,7 +79,6 @@ export default function AccountPage() {
   const onSubmit = (data: ProfileFormValues) => {
     if (!userDocRef) return;
     
-    // We only update the fields from the form, keeping email and role intact.
     const updatedData = {
         ...userData,
         ...data,
@@ -189,7 +189,14 @@ export default function AccountPage() {
                         <FormItem>
                           <FormLabel>{t('Account.profile.phoneLabel')}</FormLabel>
                           <FormControl>
-                            <Input placeholder="+1 (555) 123-4567" {...field} />
+                            <PhoneInput
+                              international
+                              defaultCountry="US"
+                              placeholder={t('Account.profile.phonePlaceholder')}
+                              value={field.value}
+                              onChange={field.onChange}
+                              className="border rounded-md border-input"
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>

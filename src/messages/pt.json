@@ -26,6 +26,7 @@
       "addressPlaceholder": "Rua Principal, 123, Cidade Qualquer",
       "postalCodeLabel": "Código Postal",
       "phoneLabel": "Número de Telefone",
+      "phonePlaceholder": "Digite o número do telefone",
       "birthDateLabel": "Data de Nascimento",
       "birthDateDescription": "Por favor, use o formato AAAA-MM-DD.",
       "submitButton": "Salvar Alterações",

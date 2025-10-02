@@ -26,6 +26,7 @@
       "addressPlaceholder": "Calle Falsa 123, Ciudad Cualquiera",
       "postalCodeLabel": "Código Postal",
       "phoneLabel": "Número de Teléfono",
+      "phonePlaceholder": "Ingresa número de teléfono",
       "birthDateLabel": "Fecha de Nacimiento",
       "birthDateDescription": "Por favor, usa el formato AAAA-MM-DD.",
       "submitButton": "Guardar Cambios",

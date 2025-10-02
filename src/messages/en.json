@@ -26,6 +26,7 @@
       "addressPlaceholder": "123 Main St, Anytown, USA",
       "postalCodeLabel": "Postal Code",
       "phoneLabel": "Phone Number",
+      "phonePlaceholder": "Enter phone number",
       "birthDateLabel": "Date of Birth",
       "birthDateDescription": "Please use YYYY-MM-DD format.",
       "submitButton": "Save Changes",
