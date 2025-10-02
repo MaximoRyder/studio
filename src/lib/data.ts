@@ -6,6 +6,7 @@ const getProductTranslations = (messages: Messages) => {
   return (id: string) => ({
     name: (messages.Products as any)[id]?.name || id,
     description: (messages.Products as any)[id]?.description || 'No description available.',
+    category: (messages.Navbar as any)[id] || id,
   });
 }
 
@@ -13,7 +14,7 @@ const getProductData = async (locale: Locale) => {
   const messages = getMessagesForLocale(locale);
   const t = getProductTranslations(messages);
   
-  const productsData: Omit<Product, 'imageUrl' | 'imageHint' | 'description' | 'name'>[] = [
+  const productsData: Omit<Product, 'imageUrl' | 'imageHint' | 'description' | 'name' | 'category'> & { category: string }[] = [
     { id: 'laptop-pro-x', category: 'electronics', price: 1200, stock: 15 },
     { id: 'smartphone-z', category: 'electronics', price: 850, stock: 25 },
     { id: 'wireless-mouse', category: 'accessories', price: 49.99, stock: 50 },
@@ -25,10 +26,12 @@ const getProductData = async (locale: Locale) => {
   return productsData.map(p => {
     const imageData = PlaceHolderImages.find(img => img.id === p.id);
     const translations = t(p.id);
+    const categoryTranslation = t(p.category);
     return {
         ...p,
         name: translations.name,
         description: translations.description,
+        category: categoryTranslation.category,
         imageUrl: imageData?.imageUrl || 'https://picsum.photos/seed/default/600/400',
         imageHint: imageData?.imageHint || 'product image',
     }
@@ -50,14 +53,22 @@ export const getProductById = async (id: string, locale: Locale): Promise<Produc
 
 export const getProductsByCategory = async (category: string, locale: Locale): Promise<Product[]> => {
   const products = await getProductData(locale);
+  const messages = getMessagesForLocale(locale);
+  const translatedCategories = {
+    electronics: messages.Navbar.electronics,
+    accessories: messages.Navbar.accessories,
+    books: messages.Navbar.books,
+  };
+  const internalCategory = Object.keys(translatedCategories).find(key => (translatedCategories as any)[key].toLowerCase() === category.toLowerCase());
+  const finalCategory = internalCategory || category;
+
+  const categoryName = (messages.Navbar as any)[finalCategory] || finalCategory;
+
   return new Promise(resolve =>
-    setTimeout(() => resolve(products.filter(p => p.category === category)), 200)
+    setTimeout(() => resolve(products.filter(p => p.category === categoryName)), 200)
   );
 };
 
 export const getCategories = async (): Promise<string[]> => {
-    // Categories are not translated, so locale doesn't matter
-    const products = await getProductData('en');
-    const categories = [...new Set(products.map(p => p.category))];
-    return new Promise(resolve => setTimeout(() => resolve(categories), 100));
+    return new Promise(resolve => setTimeout(() => resolve(['electronics', 'accessories', 'books']), 100));
 }

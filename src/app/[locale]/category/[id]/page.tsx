@@ -8,7 +8,7 @@ import { useI18n } from '@/context/I18nContext';
 
 export const revalidate = 3600;
 
-export async function generateStaticParams() {
+export async function generateStaticParams({ params: { locale } }: { params: { locale: string } }) {
   const categories = await getCategories();
   const locales = ['en', 'es', 'pt'];
   const params: { locale: string; id: string }[] = [];
@@ -28,7 +28,7 @@ export default async function CategoryPage({ params }: { params: { id: string, l
       notFound();
   }
   
-  const categoryName = params.id.charAt(0).toUpperCase() + params.id.slice(1);
+  const categoryName = products.length > 0 ? products[0].category : params.id.charAt(0).toUpperCase() + params.id.slice(1);
 
   return (
     <div>
