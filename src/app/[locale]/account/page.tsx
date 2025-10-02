@@ -18,9 +18,9 @@ import { useI18n } from '@/context/I18nContext';
 import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Loader2, User, ShoppingBag } from 'lucide-react';
 import { useMemoFirebase } from '@/firebase/use-memo-firebase';
-import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
+import { isValidPhoneNumber } from 'react-phone-number-input';
+import { PhoneInputWithCountrySelect } from 'react-phone-number-input/react-hook-form-input';
 import flags from 'react-phone-number-input/flags';
-import 'react-phone-number-input/style.css'
 
 
 const profileFormSchema = z.object({
@@ -192,21 +192,14 @@ export default function AccountPage() {
                         <FormItem>
                           <FormLabel>{t('Account.profile.phoneLabel')}</FormLabel>
                            <FormControl>
-                            <Controller
+                              <PhoneInputWithCountrySelect
                                 name="phone"
                                 control={form.control}
-                                render={({ field }) => (
-                                    <PhoneInput
-                                    {...field}
-                                    flags={flags}
-                                    international
-                                    withCountryCallingCode
-                                    value={field.value}
-                                    onChange={field.onChange}
-                                    className="phone-input"
-                                    />
-                                )}
-                                />
+                                flags={flags}
+                                international
+                                withCountryCallingCode
+                                className="phone-input"
+                              />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
