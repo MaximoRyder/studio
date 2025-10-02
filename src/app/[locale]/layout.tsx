@@ -3,7 +3,7 @@ import { CartProvider } from '@/context/CartContext';
 import Navbar from '@/components/Navbar';
 import { Toaster } from '@/components/ui/toaster';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { getMessages, getTranslations } from 'next-intl/server';
 import '../globals.css';
 
 export const metadata: Metadata = {
@@ -19,6 +19,7 @@ export default async function LocaleLayout({
   params: { locale: string };
 }>) {
   const messages = await getMessages();
+  const t = await getTranslations('Footer');
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -37,7 +38,7 @@ export default async function LocaleLayout({
               </main>
               <footer className="bg-card border-t mt-12 py-6">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-muted-foreground text-sm">
-                  <p>&copy; {new Date().getFullYear()} eStoreFront. All rights reserved.</p>
+                  <p>{t('copyright', { year: new Date().getFullYear() })}</p>
                 </div>
               </footer>
             </div>

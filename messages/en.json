@@ -68,5 +68,34 @@
     "en": "English",
     "es": "Spanish",
     "pt": "Portuguese"
+  },
+  "Products": {
+    "laptop-pro-x": {
+      "name": "Laptop Pro X",
+      "description": "Powerful laptop for professionals with a next-generation processor and retina display."
+    },
+    "smartphone-z": {
+      "name": "Smartphone Z",
+      "description": "The latest smartphone with a 108MP camera and a 6.7-inch OLED screen."
+    },
+    "wireless-mouse": {
+      "name": "Wireless Mouse",
+      "description": "Ergonomic wireless mouse with long battery life and high precision."
+    },
+    "mechanical-keyboard": {
+      "name": "RGB Mechanical Keyboard",
+      "description": "Mechanical gaming keyboard with customizable RGB backlighting and Cherry MX switches."
+    },
+    "react-handbook": {
+      "name": "React Handbook",
+      "description": "A complete guide to learning React from scratch to advanced concepts."
+    },
+    "clean-code": {
+      "name": "Clean Code",
+      "description": "Robert C. Martin's classic book on how to write readable and maintainable software code."
+    }
+  },
+  "Footer": {
+    "copyright": "© {year} eStoreFront. All rights reserved."
   }
 }
