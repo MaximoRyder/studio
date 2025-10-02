@@ -18,7 +18,8 @@ import { useI18n } from '@/context/I18nContext';
 import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Loader2, User, ShoppingBag } from 'lucide-react';
 import { useMemoFirebase } from '@/firebase/use-memo-firebase';
-import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
+import PhoneInput from 'react-phone-number-input/react-hook-form-input';
+import { isValidPhoneNumber } from 'react-phone-number-input';
 
 const profileFormSchema = z.object({
   firstName: z.string().min(2, { message: 'First name must be at least 2 characters.' }),
@@ -190,11 +191,11 @@ export default function AccountPage() {
                           <FormLabel>{t('Account.profile.phoneLabel')}</FormLabel>
                           <FormControl>
                             <PhoneInput
+                              name="phone"
+                              control={form.control}
                               international
                               defaultCountry="US"
                               placeholder={t('Account.profile.phonePlaceholder')}
-                              value={field.value}
-                              onChange={field.onChange}
                               className="border rounded-md border-input"
                             />
                           </FormControl>
