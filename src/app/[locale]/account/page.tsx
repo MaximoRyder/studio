@@ -20,7 +20,7 @@ import { Loader2, User, ShoppingBag } from 'lucide-react';
 import { useMemoFirebase } from '@/firebase/use-memo-firebase';
 import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
 import flags from 'react-phone-number-input/flags';
-import 'react-phone-number-input/style.css';
+import 'react-phone-number-input/style.css'
 
 
 const profileFormSchema = z.object({
@@ -28,7 +28,7 @@ const profileFormSchema = z.object({
   lastName: z.string().min(2, { message: 'Last name must be at least 2 characters.' }),
   address: z.string().min(5, { message: 'Address is too short.' }),
   postalCode: z.string().min(4, { message: 'Postal code is too short.' }),
-  phone: z.string().refine(value => value ? isValidPhoneNumber(value) : true, { message: 'Invalid phone number.' }),
+  phone: z.string().refine(isValidPhoneNumber, { message: 'Invalid phone number.' }),
   birthDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, { message: 'Please use YYYY-MM-DD format.' }),
 });
 
@@ -192,20 +192,21 @@ export default function AccountPage() {
                         <FormItem>
                           <FormLabel>{t('Account.profile.phoneLabel')}</FormLabel>
                            <FormControl>
-                              <Controller
+                            <Controller
                                 name="phone"
                                 control={form.control}
                                 render={({ field }) => (
-                                  <PhoneInput
+                                    <PhoneInput
                                     {...field}
                                     flags={flags}
                                     international
-                                    defaultCountry="US"
-                                    placeholder={t('Account.profile.phonePlaceholder')}
-                                    className="PhoneInput"
-                                  />
+                                    withCountryCallingCode
+                                    value={field.value}
+                                    onChange={field.onChange}
+                                    className="phone-input"
+                                    />
                                 )}
-                              />
+                                />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
