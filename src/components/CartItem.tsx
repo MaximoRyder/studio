@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from 'next/image';
@@ -56,7 +57,7 @@ export default function CartItem({ item }: CartItemProps) {
   }
 
   return (
-    <>
+    <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
       <div className="flex items-start sm:items-center p-4 gap-4">
         <div className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-md overflow-hidden flex-shrink-0">
           <Image src={item.imageUrl} alt={item.name} fill className="object-cover" />
@@ -97,20 +98,18 @@ export default function CartItem({ item }: CartItemProps) {
           </div>
         </div>
       </div>
-      <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>¿Estás seguro?</AlertDialogTitle>
-            <AlertDialogDescription>
-              ¿Deseas eliminar el producto "{item.name}" de tu carrito? Esta acción no se puede deshacer.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleRemove} className="bg-destructive hover:bg-destructive/90">Eliminar</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>¿Estás seguro?</AlertDialogTitle>
+          <AlertDialogDescription>
+            ¿Deseas eliminar el producto "{item.name}" de tu carrito? Esta acción no se puede deshacer.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+          <AlertDialogAction onClick={handleRemove} className="bg-destructive hover:bg-destructive/90">Eliminar</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }
