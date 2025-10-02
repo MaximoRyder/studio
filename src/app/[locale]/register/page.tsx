@@ -56,7 +56,7 @@ export default function RegisterPage() {
         role: 'customer',
         firstName: data.firstName,
         lastName: data.lastName,
-        birthDate: '',
+        birthDate: null,
         address: '',
         postalCode: '',
         phone: ''

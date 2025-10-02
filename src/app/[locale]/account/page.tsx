@@ -72,7 +72,7 @@ const createProfileFormSchema = (t: (key: string, values?: Record<string, string
             .regex(/^\+?[0-9]+$/, { message: messages.phone.regex }),
         birthDate: z.date({
             required_error: messages.birthDate.required,
-        }),
+        }).nullable(),
     });
 };
 
@@ -102,6 +102,7 @@ export default function AccountPage() {
       address: '',
       postalCode: '',
       phone: '',
+      birthDate: null,
     },
     mode: 'onChange',
   });
@@ -120,7 +121,7 @@ export default function AccountPage() {
         address: userData.address || '',
         postalCode: userData.postalCode || '',
         phone: userData.phone || '',
-        birthDate: userData.birthDate ? new Date(userData.birthDate) : undefined,
+        birthDate: userData.birthDate ? new Date(userData.birthDate) : null,
       });
     }
   }, [userData, form]);
@@ -131,7 +132,7 @@ export default function AccountPage() {
     const updatedData = {
         ...userData,
         ...data,
-        birthDate: data.birthDate ? format(data.birthDate, 'yyyy-MM-dd') : '',
+        birthDate: data.birthDate ? format(data.birthDate, 'yyyy-MM-dd') : null,
     };
 
     setDocumentNonBlocking(userDocRef, updatedData, { merge: true });
