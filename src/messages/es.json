@@ -36,6 +36,10 @@
       "toast": {
         "successTitle": "Perfil Actualizado",
         "successDescription": "Tu información ha sido guardada correctamente."
+      },
+      "calendar": {
+        "month": "Mes",
+        "year": "Año"
       }
     },
     "orders": {
@@ -70,5 +74,3 @@
     }
   }
 }
-
-    
