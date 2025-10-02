@@ -1,3 +1,4 @@
+
 {
   "Navbar": {
     "electronics": "Electrónica",
@@ -20,7 +21,7 @@
     "available": "{stock} disponibles",
     "inStock": "En stock"
   },
-circle  "Category": {
+  "Category": {
     "title": "Categoría: {categoryName}",
     "noProducts": "Sin Productos",
     "noProductsDescription": "Actualmente no hay productos en esta categoría."
@@ -135,7 +136,7 @@ circle  "Category": {
     "title": "¿Olvidaste tu contraseña?",
     "description": "Ingresa tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.",
     "emailLabel": "Correo electrónico",
-s    "submitButton": "Enviar enlace",
+    "submitButton": "Enviar enlace",
     "submitting": "Enviando...",
     "backToLogin": "Volver a iniciar sesión",
     "emailSent": {
