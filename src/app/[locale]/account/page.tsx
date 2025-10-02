@@ -118,11 +118,14 @@ export default function AccountPage() {
     if (userData) {
       let birthDateValue: Date | null = null;
       if (userData.birthDate) {
-         if (userData.birthDate instanceof Timestamp) {
+        if (userData.birthDate instanceof Timestamp) {
           birthDateValue = userData.birthDate.toDate();
         } else if (typeof userData.birthDate === 'string') {
           // Add a time part to avoid timezone issues where it might be off by one day
-          birthDateValue = new Date(`${userData.birthDate}T12:00:00`);
+          const date = new Date(`${userData.birthDate}T12:00:00`);
+          if (!isNaN(date.getTime())) {
+            birthDateValue = date;
+          }
         }
       }
 
@@ -294,5 +297,3 @@ export default function AccountPage() {
     </div>
   );
 }
-
-    
