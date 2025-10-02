@@ -24,7 +24,9 @@ const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProp
           value={value}
           onChange={onChange}
           disabled={disabled}
-          disableAreaCodes={true}
+          enableAreaCodes={false}
+          disableCountryCode={false}
+          enableTerritories={false}
           inputProps={{
             ref: ref,
             name: 'phone',
