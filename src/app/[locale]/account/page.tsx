@@ -19,6 +19,7 @@ import { useI18n } from '@/context/I18nContext';
 import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Loader2, User, ShoppingBag } from 'lucide-react';
 import { useMemoFirebase } from '@/firebase/use-memo-firebase';
+import PhoneNumberInput from '@/components/PhoneNumberInput';
 
 
 const profileFormSchema = z.object({
@@ -191,7 +192,7 @@ export default function AccountPage() {
                         <FormItem>
                           <FormLabel>{t('Account.profile.phoneLabel')}</FormLabel>
                            <FormControl>
-                              <Input type="tel" {...field} placeholder={t('Account.profile.phonePlaceholder')} />
+                              <PhoneNumberInput {...field} />
                           </FormControl>
                           <FormDescription>{t('Account.profile.phoneDescription')}</FormDescription>
                           <FormMessage />
@@ -238,4 +239,3 @@ export default function AccountPage() {
     </div>
   );
 }
-

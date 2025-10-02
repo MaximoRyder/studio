@@ -1,0 +1,45 @@
+'use client';
+
+import React from 'react';
+import PhoneInput from 'react-phone-input-2';
+import 'react-phone-input-2/lib/style.css';
+import { cn } from '@/lib/utils';
+import { useFormField } from './ui/form';
+
+interface PhoneNumberInputProps {
+  value?: string;
+  onChange: (value: string) => void;
+  disabled?: boolean;
+}
+
+const PhoneNumberInput = React.forwardRef<HTMLInputElement, PhoneNumberInputProps>(
+  ({ value, onChange, disabled }, ref) => {
+    const { error } = useFormField();
+
+    return (
+      <div className={cn(error && '[&_.form-control]:!border-destructive')}>
+        <PhoneInput
+          country={'us'}
+          value={value}
+          onChange={onChange}
+          disabled={disabled}
+          inputProps={{
+            ref: ref,
+            name: 'phone',
+          }}
+          inputClass={cn(
+            'flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm'
+          )}
+          containerClass="w-full"
+          buttonClass="!border-input !bg-background hover:!bg-muted"
+          dropdownClass="!bg-popover !text-popover-foreground"
+          searchClass="!bg-popover-foreground/10 !text-popover-foreground"
+        />
+      </div>
+    );
+  }
+);
+
+PhoneNumberInput.displayName = 'PhoneNumberInput';
+
+export default PhoneNumberInput;
