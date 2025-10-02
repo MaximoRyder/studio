@@ -1,0 +1,19 @@
+
+[
+  { "name": "United States", "dial_code": "+1", "code": "US", "flag": "🇺🇸" },
+  { "name": "Canada", "dial_code": "+1", "code": "CA", "flag": "🇨🇦" },
+  { "name": "Mexico", "dial_code": "+52", "code": "MX", "flag": "🇲🇽" },
+  { "name": "Brazil", "dial_code": "+55", "code": "BR", "flag": "🇧🇷" },
+  { "name": "Argentina", "dial_code": "+54", "code": "AR", "flag": "🇦🇷" },
+  { "name": "Colombia", "dial_code": "+57", "code": "CO", "flag": "🇨🇴" },
+  { "name": "Spain", "dial_code": "+34", "code": "ES", "flag": "🇪🇸" },
+  { "name": "Portugal", "dial_code": "+351", "code": "PT", "flag": "🇵🇹" },
+  { "name": "United Kingdom", "dial_code": "+44", "code": "GB", "flag": "🇬🇧" },
+  { "name": "France", "dial_code": "+33", "code": "FR", "flag": "🇫🇷" },
+  { "name": "Germany", "dial_code": "+49", "code": "DE", "flag": "🇩🇪" },
+  { "name": "Italy", "dial_code": "+39", "code": "IT", "flag": "🇮🇹" },
+  { "name": "India", "dial_code": "+91", "code": "IN", "flag": "🇮🇳" },
+  { "name": "China", "dial_code": "+86", "code": "CN", "flag": "🇨🇳" },
+  { "name": "Japan", "dial_code": "+81", "code": "JP", "flag": "🇯🇵" },
+  { "name": "Australia", "dial_code": "+61", "code": "AU", "flag": "🇦🇺" }
+]

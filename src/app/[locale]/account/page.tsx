@@ -18,19 +18,22 @@ import { useI18n } from '@/context/I18nContext';
 import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Loader2, User, ShoppingBag } from 'lucide-react';
 import { useMemoFirebase } from '@/firebase/use-memo-firebase';
-import { isValidPhoneNumber } from 'react-phone-number-input';
-import { PhoneInputWithCountrySelect } from 'react-phone-number-input/react-hook-form-input';
-import flags from 'react-phone-number-input/flags';
+import PhoneNumberInput from '@/components/PhoneNumberInput';
 
+const phoneSchema = z.object({
+  countryCode: z.string().min(1),
+  phoneNumber: z.string().min(5, { message: 'Phone number is too short.' }),
+});
 
 const profileFormSchema = z.object({
   firstName: z.string().min(2, { message: 'First name must be at least 2 characters.' }),
   lastName: z.string().min(2, { message: 'Last name must be at least 2 characters.' }),
   address: z.string().min(5, { message: 'Address is too short.' }),
   postalCode: z.string().min(4, { message: 'Postal code is too short.' }),
-  phone: z.string().refine(isValidPhoneNumber, { message: 'Invalid phone number.' }),
+  phone: z.string().min(10, { message: 'Please enter a valid phone number.' }),
   birthDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, { message: 'Please use YYYY-MM-DD format.' }),
 });
+
 
 type ProfileFormValues = z.infer<typeof profileFormSchema>;
 
@@ -192,14 +195,7 @@ export default function AccountPage() {
                         <FormItem>
                           <FormLabel>{t('Account.profile.phoneLabel')}</FormLabel>
                            <FormControl>
-                              <PhoneInputWithCountrySelect
-                                name="phone"
-                                control={form.control}
-                                flags={flags}
-                                international
-                                withCountryCallingCode
-                                className="phone-input"
-                              />
+                              <PhoneNumberInput {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>

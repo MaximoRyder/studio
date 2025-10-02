@@ -3,60 +3,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import 'react-phone-number-input/style.css';
-
-@layer components {
-  /* react-phone-number-input custom styling */
-  .PhoneInput {
-    @apply flex items-center;
-  }
-  .PhoneInputInput {
-    @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm;
-    /* We have to manually adjust padding-left because the country select is absolute positioned */
-    @apply pl-12;
-  }
-  .PhoneInputCountry {
-    @apply absolute left-0 top-0 h-full flex items-center justify-center;
-  }
-
-  .PhoneInputCountrySelect {
-    @apply appearance-none bg-transparent border-none;
-  }
-
-  .PhoneInputCountryIcon {
-    @apply h-full w-auto p-3 box-content;
-  }
-  
-  .PhoneInputCountryIcon--border {
-     @apply shadow-none bg-transparent;
-     box-shadow: none;
-  }
-
-  .PhoneInputCountrySelect-arrow {
-    @apply text-muted-foreground;
-  }
-
-  .PhoneInputCountrySelectList {
-    @apply max-h-60 overflow-auto rounded-md border bg-popover text-popover-foreground shadow-md;
-  }
-
-  .PhoneInputCountryOption {
-    @apply cursor-pointer px-3 py-2 hover:bg-accent hover:text-accent-foreground;
-  }
-
-  .PhoneInputCountryOption[aria-selected="true"] {
-     @apply bg-accent text-accent-foreground;
-  }
-
-  .PhoneInputCountryOption-name {
-    @apply mr-2;
-  }
-  
-  .PhoneInputCountryOption-getCountryCode {
-    @apply text-muted-foreground;
-  }
-}
-
 body {
   font-family: Arial, Helvetica, sans-serif;
 }
