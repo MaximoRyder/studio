@@ -3,7 +3,8 @@
     "electronics": "Eletrônicos",
     "accessories": "Acessórios",
     "books": "Livros",
-    "shoppingCart": "Carrinho de compras"
+    "shoppingCart": "Carrinho de compras",
+    "login": "Login"
   },
   "ProductCard": {
     "add": "Adicionar",
@@ -42,7 +43,7 @@
     "clearCartConfirmationTitle": "Você tem certeza?",
     "clearCartConfirmationDescription": "Esta ação removerá todos os produtos do seu carrinho e não pode ser desfeita.",
     "cancel": "Cancelar",
-    "remove": "Remover",
+s    "remove": "Remover",
     "confirmClear": "Esvaziar Carrinho"
   },
   "Home": {
@@ -97,5 +98,57 @@
   },
   "Footer": {
     "copyright": "© {year} eStoreFront. Todos os direitos reservados."
+  },
+  "Login": {
+    "title": "Faça login em sua conta",
+    "description": "Digite seu e-mail e senha para acessar sua conta.",
+    "emailLabel": "E-mail",
+    "passwordLabel": "Senha",
+    "forgotPassword": "Esqueceu a senha?",
+    "submitButton": "Login",
+    "submitting": "Fazendo login...",
+    "noAccount": "Não tem uma conta?",
+    "signUp": "Cadastre-se",
+    "toast": {
+      "successTitle": "Login bem-sucedido",
+      "successDescription": "Bem-vindo de volta!",
+      "errorTitle": "Falha no Login",
+      "errorDescription": "Por favor, verifique suas credenciais e tente novamente."
+    }
+  },
+  "Register": {
+    "title": "Criar uma conta",
+    "description": "Digite seu e-mail e senha para criar uma nova conta.",
+    "emailLabel": "E-mail",
+    "passwordLabel": "Senha",
+    "submitButton": "Criar conta",
+    "submitting": "Criando conta...",
+    "hasAccount": "Já tem uma conta?",
+    "signIn": "Faça login",
+    "toast": {
+      "successTitle": "Conta Criada",
+      "successDescription": "Bem-vindo! Agora você pode fazer login.",
+      "errorTitle": "Falha no Cadastro"
+    }
+  },
+  "ForgotPassword": {
+    "title": "Esqueceu sua senha?",
+    "description": "Digite seu endereço de e-mail e enviaremos um link para redefinir sua senha.",
+    "emailLabel": "E-mail",
+    "submitButton": "Enviar Link de Redefinição",
+    "submitting": "Enviando...",
+    "backToLogin": "Voltar para o login",
+    "emailSent": {
+      "title": "Verifique seu e-mail",
+      "description": "Enviamos um link de redefinição de senha para {email}.",
+      "backToLogin": "Voltar para o login"
+    },
+    "toast": {
+      "errorTitle": "Erro ao enviar e-mail"
+    }
+  },
+  "UserMenu": {
+    "signedInAs": "Logado como",
+    "logout": "Sair"
   }
 }

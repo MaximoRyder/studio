@@ -9,6 +9,8 @@ import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/navigation';
 import LanguageSwitcher from './LanguageSwitcher';
+import { useUser } from '@/firebase';
+import UserMenu from './UserMenu';
 
 const categories = [
   { name: 'electronics', slug: 'electronica' },
@@ -18,6 +20,7 @@ const categories = [
 
 export default function Navbar() {
   const { cartCount } = useCart();
+  const { user, isUserLoading } = useUser();
   const pathname = usePathname();
   const [isClient, setIsClient] = useState(false);
   const [animateCart, setAnimateCart] = useState('');
@@ -76,6 +79,9 @@ export default function Navbar() {
               <span className="sr-only">{t('shoppingCart')}</span>
             </Link>
           </Button>
+          {isClient && !isUserLoading && (
+            user ? <UserMenu /> : <Button asChild><Link href="/login">{t('login')}</Link></Button>
+          )}
         </div>
       </div>
     </header>

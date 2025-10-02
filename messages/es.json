@@ -3,7 +3,8 @@
     "electronics": "Electrónica",
     "accessories": "Accesorios",
     "books": "Libros",
-    "shoppingCart": "Carrito de compras"
+    "shoppingCart": "Carrito de compras",
+    "login": "Iniciar Sesión"
   },
   "ProductCard": {
     "add": "Añadir",
@@ -19,7 +20,7 @@
     "available": "{stock} disponibles",
     "inStock": "En stock"
   },
-  "Category": {
+circle  "Category": {
     "title": "Categoría: {categoryName}",
     "noProducts": "Sin Productos",
     "noProductsDescription": "Actualmente no hay productos en esta categoría."
@@ -97,5 +98,57 @@
   },
   "Footer": {
     "copyright": "© {year} eStoreFront. Todos los derechos reservados."
+  },
+  "Login": {
+    "title": "Inicia sesión en tu cuenta",
+    "description": "Ingresa tu correo y contraseña para acceder a tu cuenta.",
+    "emailLabel": "Correo electrónico",
+    "passwordLabel": "Contraseña",
+    "forgotPassword": "¿Olvidaste tu contraseña?",
+    "submitButton": "Iniciar Sesión",
+    "submitting": "Iniciando sesión...",
+    "noAccount": "¿No tienes una cuenta?",
+    "signUp": "Regístrate",
+    "toast": {
+      "successTitle": "Inicio de Sesión Exitoso",
+      "successDescription": "¡Bienvenido de nuevo!",
+      "errorTitle": "Error al Iniciar Sesión",
+      "errorDescription": "Por favor, verifica tus credenciales e intenta de nuevo."
+    }
+  },
+  "Register": {
+    "title": "Crea una cuenta",
+    "description": "Ingresa tu correo y contraseña para crear una nueva cuenta.",
+    "emailLabel": "Correo electrónico",
+    "passwordLabel": "Contraseña",
+    "submitButton": "Crear cuenta",
+    "submitting": "Creando cuenta...",
+    "hasAccount": "¿Ya tienes una cuenta?",
+    "signIn": "Inicia sesión",
+    "toast": {
+      "successTitle": "Cuenta Creada",
+      "successDescription": "¡Bienvenido! Ya puedes iniciar sesión.",
+      "errorTitle": "Error en el Registro"
+    }
+  },
+  "ForgotPassword": {
+    "title": "¿Olvidaste tu contraseña?",
+    "description": "Ingresa tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.",
+    "emailLabel": "Correo electrónico",
+s    "submitButton": "Enviar enlace",
+    "submitting": "Enviando...",
+    "backToLogin": "Volver a iniciar sesión",
+    "emailSent": {
+      "title": "Revisa tu correo",
+      "description": "Hemos enviado un enlace para restablecer la contraseña a {email}.",
+      "backToLogin": "Volver a iniciar sesión"
+    },
+    "toast": {
+      "errorTitle": "Error al enviar el correo"
+    }
+  },
+  "UserMenu": {
+    "signedInAs": "Sesión iniciada como",
+    "logout": "Cerrar sesión"
   }
 }
