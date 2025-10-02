@@ -7,14 +7,22 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useCart } from '@/context/CartContext';
 import { formatPrice } from '@/lib/utils';
-import { ShoppingCart } from 'lucide-react';
+import { ShoppingCart, Plus, Minus, X } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const { addToCart } = useCart();
+  const { cartItems, addToCart, updateQuantity, removeFromCart } = useCart();
+  const itemInCart = cartItems.find(item => item.id === product.id);
+
+  const handleQuantityChange = (amount: number) => {
+    if (itemInCart) {
+      const newQuantity = itemInCart.quantity + amount;
+      updateQuantity(product.id, newQuantity);
+    }
+  };
 
   return (
     <Card className="flex flex-col h-full overflow-hidden transition-shadow duration-300 hover:shadow-xl group">
@@ -39,10 +47,25 @@ export default function ProductCard({ product }: ProductCardProps) {
       </CardContent>
       <CardFooter className="p-4 pt-0 flex justify-between items-center">
         <p className="text-xl font-semibold text-primary">{formatPrice(product.price)}</p>
-        <Button size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground" onClick={() => addToCart(product, 1)}>
-          <ShoppingCart className="mr-2 h-4 w-4" />
-          Añadir
-        </Button>
+        {itemInCart ? (
+            <div className="flex items-center gap-1">
+                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(-1)}>
+                    <Minus className="h-4 w-4" />
+                </Button>
+                <span className="text-center w-6 font-medium">{itemInCart.quantity}</span>
+                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(1)} disabled={itemInCart.quantity >= product.stock}>
+                    <Plus className="h-4 w-4" />
+                </Button>
+                 <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground" onClick={() => removeFromCart(product.id)}>
+                    <X className="h-4 w-4" />
+                </Button>
+            </div>
+        ) : (
+            <Button size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground" onClick={() => addToCart(product, 1)} disabled={product.stock === 0}>
+                <ShoppingCart className="mr-2 h-4 w-4" />
+                {product.stock > 0 ? 'Añadir' : 'Sin stock'}
+            </Button>
+        )}
       </CardFooter>
     </Card>
   );
