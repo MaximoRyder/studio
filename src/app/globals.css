@@ -5,35 +5,39 @@
 @tailwind components;
 @tailwind utilities;
 
-.PhoneInput {
+@layer base {
+  .PhoneInput {
     @apply flex items-center h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2;
-}
+  }
 
-.PhoneInputInput {
-    @apply flex h-auto w-full rounded-md border-0 bg-transparent p-0 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm;
-    border: none !important;
-}
+  .PhoneInputInput {
+      @apply flex h-auto w-full rounded-md border-0 bg-transparent p-0 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm;
+      border: none !important;
+      box-shadow: none !important;
+      outline: none !important;
+  }
 
-.PhoneInputCountry {
-    @apply flex items-center justify-center;
-    border-right: 1px solid hsl(var(--border));
-    margin-right: 0.75rem;
-    padding-right: 0.75rem;
-}
+  .PhoneInputCountry {
+      @apply flex items-center justify-center;
+      border-right: 1px solid hsl(var(--border));
+      margin-right: 0.75rem;
+      padding-right: 0.75rem;
+  }
 
-.PhoneInputCountryIcon {
-    box-shadow: 0px 0px 4px 0px rgba(0,0,0,0.2);
-}
+  .PhoneInputCountryIcon {
+      box-shadow: 0px 0px 4px 0px rgba(0,0,0,0.2);
+  }
 
-.PhoneInputCountrySelect {
-    @apply relative;
-}
+  .PhoneInputCountrySelect {
+      @apply relative;
+  }
 
-.PhoneInputCountrySelectList {
-    @apply absolute z-10 mt-2 max-h-60 w-auto overflow-auto rounded-md border bg-popover text-popover-foreground shadow-md;
-}
-.PhoneInputCountryOption {
-     @apply cursor-pointer select-none relative flex w-full items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50;
+  .PhoneInputCountrySelectList {
+      @apply absolute z-10 mt-2 max-h-60 w-auto overflow-auto rounded-md border bg-popover text-popover-foreground shadow-md;
+  }
+  .PhoneInputCountryOption {
+      @apply cursor-pointer select-none relative flex w-full items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50;
+  }
 }
 
 body {

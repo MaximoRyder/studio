@@ -18,7 +18,7 @@ import { useI18n } from '@/context/I18nContext';
 import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Loader2, User, ShoppingBag } from 'lucide-react';
 import { useMemoFirebase } from '@/firebase/use-memo-firebase';
-import PhoneInput from 'react-phone-number-input/react-hook-form-input';
+import PhoneInput from 'react-phone-number-input';
 import { isValidPhoneNumber } from 'react-phone-number-input';
 
 const profileFormSchema = z.object({
@@ -26,7 +26,7 @@ const profileFormSchema = z.object({
   lastName: z.string().min(2, { message: 'Last name must be at least 2 characters.' }),
   address: z.string().min(5, { message: 'Address is too short.' }),
   postalCode: z.string().min(4, { message: 'Postal code is too short.' }),
-  phone: z.string().refine(isValidPhoneNumber, { message: 'Invalid phone number.' }),
+  phone: z.string().refine(value => value ? isValidPhoneNumber(value) : true, { message: 'Invalid phone number.' }),
   birthDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, { message: 'Please use YYYY-MM-DD format.' }),
 });
 
@@ -189,14 +189,12 @@ export default function AccountPage() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>{t('Account.profile.phoneLabel')}</FormLabel>
-                          <FormControl>
+                           <FormControl>
                             <PhoneInput
-                              name="phone"
-                              control={form.control}
                               international
                               defaultCountry="US"
                               placeholder={t('Account.profile.phonePlaceholder')}
-                              className="border rounded-md border-input"
+                              {...field}
                             />
                           </FormControl>
                           <FormMessage />
